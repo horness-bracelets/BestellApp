@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Hōrness – Verwaltung</title>
+<style>
+:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#758096;--line:#e7eaf0;--accent:#4257d6;--accent2:#eef0ff;--green:#16845b;--amber:#a76513;--red:#bd4141;--shadow:0 8px 28px rgba(24,36,68,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:248px;background:#111827;color:#e8ebf3;padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{font-size:19px;font-weight:800;letter-spacing:2px;padding:4px 12px 30px}.brand small{display:block;color:#9aa5ba;font-size:10px;letter-spacing:2.5px;font-weight:600;margin-top:4px}.nav-label{font-size:10px;color:#8792a8;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px 9px}.nav button{width:100%;border:0;background:transparent;color:#aeb8ca;text-align:left;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#273248;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-foot{margin-top:auto;padding:16px 12px;color:#8792a8;font-size:12px}.main{flex:1;min-width:0;padding:30px clamp(18px,4vw,48px) 50px;max-width:1600px;margin:0 auto;width:100%}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.top h1{font-size:27px;margin:0;letter-spacing:-.7px}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.soft{background:var(--accent2);color:var(--accent);border-color:transparent}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600}.stat-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;color:var(--accent);display:grid;place-items:center}.stat-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:13px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.two{grid-template-columns:1.35fr 1fr}.section-title{font-size:16px;font-weight:750;margin:0 0 15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0f1f5;font-size:13px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-flex;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#f0f2f6;color:#667085}.pill.green{background:#e8f6ef;color:var(--green)}.pill.amber{background:#fff4e3;color:var(--amber)}.pill.blue{background:#edf0ff;color:#4257d6}.pill.red{background:#fff0f0;color:var(--red)}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}.search{max-width:330px;width:100%}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#59647a}.field input,.field select,.field textarea,.search input{border:1px solid #dfe3eb;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);width:100%;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #4257d61a}.field textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#11182780;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{background:white;border-radius:17px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:23px;box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog-head h2{margin:0;font-size:20px}.x{border:0;background:#f1f3f7;border-radius:8px;width:34px;height:34px;font-size:20px}.item-row{display:grid;grid-template-columns:1fr 90px 110px 35px;gap:8px;align-items:end;margin-bottom:8px}.item-row button{height:39px}.empty{padding:35px 15px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.quick{display:flex;gap:8px;flex-wrap:wrap}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);border-radius:20px}.mobile-menu{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}.money{font-variant-numeric:tabular-nums}.actions{display:flex;gap:6px}.small{padding:6px 9px;font-size:12px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:270px;transform:translateX(-105%);transition:.22s;box-shadow:15px 0 45px #0002}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.main{padding:19px 14px 35px}.top{align-items:flex-start;margin-bottom:20px}.top h1{font-size:23px}.top-actions .btn:not(.primary){display:none}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.item-row{grid-template-columns:1fr 65px 90px 32px}.toolbar{align-items:stretch}.search{max-width:none}.toolbar>.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">HŌRNESS<small>BUSINESS MANAGER</small></div>
+  <div class="nav-label">Arbeitsbereich</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="orders"><span class="ico">▤</span>Bestellungen</button>
+    <button data-page="products"><span class="ico">◇</span>Produkte</button>
+    <button data-page="finance"><span class="ico">€</span>Finanzen</button>
+  </nav>
+  <div class="nav-label" style="margin-top:25px">Verwaltung</div>
+  <nav class="nav">
+    <button data-page="backup"><span class="ico">⇧</span>Backup & Daten</button>
+  </nav>
+  <div class="side-foot">Persönliche Verwaltung<br>Lokale Speicherung auf diesem Gerät</div>
+</aside>
+<main class="main">
+  <header class="top">
+    <div style="display:flex;gap:11px;align-items:flex-start">
+      <button class="btn mobile-menu" id="menuBtn" aria-label="Menü öffnen">☰</button>
+      <div><div class="eyebrow">HŌRNESS / VERWALTUNG</div><h1 id="pageTitle">Dashboard</h1></div>
+    </div>
+    <div class="top-actions"><button class="btn" id="backupTop">Backup</button><button class="btn primary" id="newOrderTop">＋ Neue Bestellung</button></div>
+  </header>
+
+  <section class="page active" id="page-dashboard">
+    <div class="grid stats">
+      <div class="card"><div class="stat-head">Bestellungen gesamt <span class="stat-icon">▤</span></div><div class="stat-value" id="statOrders">0</div><div class="stat-note">Alle erfassten Bestellungen</div></div>
+      <div class="card"><div class="stat-head">Offen <span class="stat-icon">◷</span></div><div class="stat-value" id="statOpen">0</div><div class="stat-note">Noch nicht abgeschlossen</div></div>
+      <div class="card"><div class="stat-head">Umsatz <span class="stat-icon">€</span></div><div class="stat-value money" id="statRevenue">0,00 €</div><div class="stat-note">Erfasster Bestellumsatz</div></div>
+      <div class="card"><div class="stat-head">Gewinn <span class="stat-icon">↗</span></div><div class="stat-value money" id="statProfit">0,00 €</div><div class="stat-note">Umsatz abzüglich erfasster Kosten</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><div class="section-title">Letzte Bestellungen</div><div id="recentOrders"></div></div>
+      <div class="card"><div class="section-title">Monatsübersicht</div><div id="monthSummary"></div></div>
+    </div>
+    <div class="notice">Hinweis: Kennzahlen basieren auf den Daten, die du in der App einträgst.</div>
+  </section>
+
+  <section class="page" id="page-orders">
+    <div class="toolbar"><div class="search"><input id="orderSearch" placeholder="Bestellungen oder Kunden suchen …"></div><button class="btn primary" id="newOrder">＋ Neue Bestellung</button></div>
+    <div class="card"><div id="ordersTable"></div></div>
+  </section>
+
+  <section class="page" id="page-products">
+    <div class="toolbar"><div><div class="section-title" style="margin:0">Dein Sortiment</div><div class="muted" style="font-size:12px">Produkte und Varianten verwalten</div></div><button class="btn primary" id="newProduct">＋ Produkt hinzufügen</button></div>
+    <div class="card"><div id="productsTable"></div></div>
+  </section>
+
+  <section class="page" id="page-finance">
+    <div class="grid stats">
+      <div class="card"><div class="stat-head">Gesamtumsatz</div><div class="stat-value money" id="finRevenue">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Erfasste Kosten</div><div class="stat-value money" id="finCosts">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Gewinn (vorläufig)</div><div class="stat-value money" id="finProfit">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Offene Zahlungen</div><div class="stat-value money" id="finUnpaid">0,00 €</div></div>
+    </div>
+    <div class="toolbar"><div><div class="section-title" style="margin:0">Ausgaben</div><div class="muted" style="font-size:12px">Material, Verpackung, Versand und Sonstiges</div></div><button class="btn primary" id="newExpense">＋ Ausgabe erfassen</button></div>
+    <div class="card"><div id="expensesTable"></div></div>
+    <div class="notice">Die Gewinnanzeige ist eine einfache betriebliche Übersicht und keine steuerliche Gewinnermittlung. Nicht erfasste Kosten sind nicht enthalten.</div>
+  </section>
+
+  <section class="page" id="page-backup">
+    <div class="grid two">
+      <div class="card"><div class="section-title">Daten sichern</div><p class="muted">Exportiere deine Bestellungen, Produkte und Ausgaben als Backup-Datei. Bewahre sie sicher auf und erstelle regelmäßig eine neue Sicherung.</p><button class="btn primary" id="exportBtn">↓ Backup herunterladen</button></div>
+      <div class="card"><div class="section-title">Backup wiederherstellen</div><p class="muted">Wähle eine zuvor exportierte Hōrness-Backup-Datei aus. Dabei werden die aktuell gespeicherten App-Daten ersetzt.</p><input type="file" id="importFile" accept="application/json"><div style="margin-top:12px"><button class="btn" id="importBtn">Backup importieren</button></div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><div class="section-title">Speicherhinweis</div><p class="muted">Die Daten werden lokal im Speicher dieses Browsers abgelegt. Wenn du Browserdaten löschst, das Gerät wechselst oder die App in einem anderen Browser öffnest, sind die Daten dort nicht automatisch verfügbar. Nutze deshalb regelmäßig die Backup-Funktion.</p><button class="btn danger" id="clearBtn">Alle App-Daten löschen</button></div>
+  </section>
+</main>
+</div>
+
+<div class="modal" id="orderModal"><div class="dialog">
+  <div class="dialog-head"><h2 id="orderModalTitle">Neue Bestellung</h2><button class="x" data-close="orderModal">×</button></div>
+  <form id="orderForm">
+    <input type="hidden" id="orderId">
+    <div class="form-grid">
+      <div class="field"><label>Kundenname</label><input id="customer" required placeholder="Vor- und Nachname"></div>
+      <div class="field"><label>Bestelldatum</label><input id="orderDate" type="date" required></div>
+      <div class="field full"><label>Lieferadresse</label><input id="address" placeholder="Straße, Hausnummer, PLZ, Ort"></div>
+      <div class="field"><label>Bearbeitungsstatus</label><select id="orderStatus"><option>Eingegangen</option><option>In Bearbeitung</option><option>Versandbereit</option><option>Versendet</option><option>Abgeschlossen</option></select></div>
+      <div class="field"><label>Zahlungsstatus</label><select id="paymentStatus"><option>Nicht bezahlt</option><option>Bezahlt</option></select></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px"><b style="font-size:13px">Bestellte Produkte</b><button type="button" class="btn soft small" id="addItem">＋ Produkt hinzufügen</button></div>
+    <div id="orderItems"></div>
+    <div class="field full"><label>Notizen</label><textarea id="orderNotes" placeholder="Besondere Wünsche, Farben, Hinweise …"></textarea></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;background:#f5f6fb;padding:13px;border-radius:10px;margin-bottom:16px"><b>Gesamtpreis</b><b class="money" id="orderTotal">0,00 €</b></div>
+    <button class="btn primary" style="width:100%" type="submit">Bestellung speichern</button>
+  </form>
+</div></div>
+
+<div class="modal" id="productModal"><div class="dialog">
+  <div class="dialog-head"><h2 id="productModalTitle">Produkt hinzufügen</h2><button class="x" data-close="productModal">×</button></div>
+  <form id="productForm"><input type="hidden" id="productId">
+    <div class="field"><label>Produktname</label><input id="productName" required placeholder="z. B. Classic Armband"></div>
+    <div class="form-grid">
+      <div class="field"><label>Verkaufspreis (€)</label><input id="productPrice" type="number" min="0" step=".01" required placeholder="19,90"></div>
+      <div class="field"><label>Kategorie</label><input id="productCategory" placeholder="z. B. Armband"></div>
+      <div class="field full"><label>Varianten</label><input id="productVariants" placeholder="z. B. Schwarz, Silber, Gold (durch Komma trennen)"></div>
+      <div class="field full"><label>Beschreibung</label><textarea id="productDescription" placeholder="Optionale Produktbeschreibung"></textarea></div>
+    </div>
+    <button class="btn primary" style="width:100%">Produkt speichern</button>
+  </form>
+</div></div>
+
+<div class="modal" id="expenseModal"><div class="dialog">
+  <div class="dialog-head"><h2>Ausgabe erfassen</h2><button class="x" data-close="expenseModal">×</button></div>
+  <form id="expenseForm">
+    <div class="form-grid">
+      <div class="field"><label>Bezeichnung</label><input id="expenseName" required placeholder="z. B. Verpackungsmaterial"></div>
+      <div class="field"><label>Betrag (€)</label><input id="expenseAmount" type="number" min="0.01" step=".01" required placeholder="12,50"></div>
+      <div class="field"><label>Kategorie</label><select id="expenseCategory"><option>Material</option><option>Verpackung</option><option>Versand</option><option>Sonstiges</option></select></div>
+      <div class="field"><label>Datum</label><input id="expenseDate" type="date" required></div>
+      <div class="field full"><label>Zuordnung</label><select id="expenseOrder"><option value="">Allgemeine Ausgabe</option></select></div>
+      <div class="field full"><label>Notiz</label><input id="expenseNote" placeholder="Optional"></div>
+    </div>
+    <button class="btn primary" style="width:100%">Ausgabe speichern</button>
+  </form>
+</div></div>
+
+<script>
+const KEY='horness_manager_v1';
+let data=loadData();
+const $=id=>document.getElementById(id);
+function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{orders:[],products:[],expenses:[]}}catch(e){return{orders:[],products:[],expenses:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
+function today(){return new Date().toISOString().slice(0,10)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function total(o){return (o.items||[]).reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0)}
+function costs(){return data.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
+function revenue(){return data.orders.reduce((s,o)=>s+total(o),0)}
+function statusClass(s){return s==='Abgeschlossen'||s==='Bezahlt'?'green':s==='Versendet'||s==='Versandbereit'?'blue':s==='In Bearbeitung'?'amber':'pill'}
+function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
+function nav(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',orders:'Bestellungen',products:'Produkte',finance:'Finanzen',backup:'Backup & Daten'})[page];$('sidebar').classList.remove('open');render()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
+$('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
+function render(){
+ const rev=revenue(),cost=costs(),profit=rev-cost,open=data.orders.filter(o=>o.status!=='Abgeschlossen').length;
+ $('statOrders').textContent=data.orders.length;$('statOpen').textContent=open;$('statRevenue').textContent=money(rev);$('statProfit').textContent=money(profit);
+ $('finRevenue').textContent=money(rev);$('finCosts').textContent=money(cost);$('finProfit').textContent=money(profit);$('finUnpaid').textContent=money(data.orders.filter(o=>o.payment!=='Bezahlt').reduce((s,o)=>s+total(o),0));
+ const recent=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+ $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money">${money(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b>Lege deine erste Bestellung an.</div>`;
+ const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+total(o),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
+ $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b>${money(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b>${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b>${money(monthRev-monthCost)}</b></div><div class="bar"><span style="width:${monthRev?Math.max(3,Math.min(100,monthCost/monthRev*100)):0}%"></span></div><div class="notice">Balken zeigt Kosten im Verhältnis zum Umsatz.</div>`;
+ renderOrders();renderProducts();renderExpenses();
+}
+function renderOrders(){
+ const q=($('orderSearch').value||'').toLowerCase(),list=[...data.orders].filter(o=>(o.customer+' '+o.status+' '+o.date).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('ordersTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Bestellung</th><th>Datum</th><th>Status</th><th>Zahlung</th><th>Betrag</th><th></th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${(o.items||[]).map(i=>esc(i.name)+' × '+i.qty).join(', ')}</div></td><td>${esc(o.date)}</td><td><select class="inline-status" data-id="${o.id}" style="border:1px solid #e4e7ed;border-radius:7px;padding:6px;font-size:11px">${['Eingegangen','In Bearbeitung','Versandbereit','Versendet','Abgeschlossen'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small ${o.payment==='Bezahlt'?'soft':''}" data-pay="${o.id}">${esc(o.payment)}</button></td><td class="money">${money(total(o))}</td><td><div class="actions"><button class="btn small" data-edit-order="${o.id}">Bearbeiten</button><button class="btn small danger" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Keine Bestellungen gefunden</b>Erstelle eine neue Bestellung über den Button oben.</div>`;
+ document.querySelectorAll('.inline-status').forEach(s=>s.onchange=()=>{let o=data.orders.find(x=>x.id===s.dataset.id);o.status=s.value;save()});
+ document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{let o=data.orders.find(x=>x.id===b.dataset.pay);o.payment=o.payment==='Bezahlt'?'Nicht bezahlt':'Bezahlt';save()});
+ document.querySelectorAll('[data-edit-order]').forEach(b=>b.onclick=()=>editOrder(b.dataset.editOrder));
+ document.querySelectorAll('[data-del-order]').forEach(b=>b.onclick=()=>{if(confirm('Diese Bestellung wirklich löschen?')){data.orders=data.orders.filter(o=>o.id!==b.dataset.delOrder);save()}});
+}
+$('orderSearch').addEventListener('input',renderOrders);
+function renderProducts(){
+ $('productsTable').innerHTML=data.products.length?`<div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Kategorie</th><th>Varianten</th><th>Preis</th><th></th></tr></thead><tbody>${data.products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.description||'')}</div></td><td>${esc(p.category||'–')}</td><td>${esc((p.variants||[]).join(', ')||'–')}</td><td class="money">${money(p.price)}</td><td><div class="actions"><button class="btn small" data-edit-product="${p.id}">Bearbeiten</button><button class="btn small danger" data-del-product="${p.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Produkte angelegt</b>Lege Produkte an, um sie später in Bestellungen auszuwählen.</div>`;
+ document.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>editProduct(b.dataset.editProduct));
+ document.querySelectorAll('[data-del-product]').forEach(b=>b.onclick=()=>{if(confirm('Produkt löschen? Bereits gespeicherte Bestellungen bleiben unverändert.')){data.products=data.products.filter(p=>p.id!==b.dataset.delProduct);save()}});
+}
+function renderExpenses(){
+ $('expensesTable').innerHTML=data.expenses.length?`<div class="table-wrap"><table><thead><tr><th>Ausgabe</th><th>Kategorie</th><th>Datum</th><th>Zuordnung</th><th>Betrag</th><th></th></tr></thead><tbody>${[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><b>${esc(e.name)}</b><div class="muted">${esc(e.note||'')}</div></td><td>${esc(e.category)}</td><td>${esc(e.date)}</td><td>${esc(data.orders.find(o=>o.id===e.orderId)?.customer||'Allgemein')}</td><td class="money">${money(e.amount)}</td><td><button class="btn small danger" data-del-expense="${e.id}">Löschen</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Ausgaben erfasst</b>Erfasse Material-, Verpackungs- oder Versandkosten.</div>`;
+ document.querySelectorAll('[data-del-expense]').forEach(b=>b.onclick=()=>{if(confirm('Ausgabe löschen?')){data.expenses=data.expenses.filter(e=>e.id!==b.dataset.delExpense);save()}});
+}
+function addOrderItem(item={}){
+ const row=document.createElement('div');row.className='item-row';
+ const opts=data.products.map(p=>`<option value="${p.id}" ${item.productId===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+ row.innerHTML=`<div class="field" style="margin:0"><label>Produkt</label><select class="item-product"><option value="">Produkt wählen</option>${opts}</select></div><div class="field" style="margin:0"><label>Menge</label><input class="item-qty" type="number" min="1" value="${item.qty||1}"></div><div class="field" style="margin:0"><label>Preis (€)</label><input class="item-price" type="number" min="0" step=".01" value="${item.price??''}"></div><button type="button" class="btn danger remove-item">×</button>`;
+ $('orderItems').appendChild(row);
+ const sel=row.querySelector('.item-product'),price=row.querySelector('.item-price');
+ sel.onchange=()=>{let p=data.products.find(p=>p.id===sel.value);if(p)price.value=p.price;updateTotal()};
+ row.querySelectorAll('input').forEach(i=>i.oninput=updateTotal);row.querySelector('.remove-item').onclick=()=>{row.remove();updateTotal()};
+ if(item.productId&&!item.price){let p=data.products.find(p=>p.id===item.productId);if(p)price.value=p.price}
+}
+function updateTotal(){let sum=[...$('orderItems').querySelectorAll('.item-row')].reduce((s,r)=>s+(Number(r.querySelector('.item-price').value)||0)*(Number(r.querySelector('.item-qty').value)||0),0);$('orderTotal').textContent=money(sum)}
+$('addItem').onclick=()=>{if(!data.products.length){alert('Lege zuerst mindestens ein Produkt an.');return}addOrderItem();updateTotal()};
+function resetOrder(){ $('orderForm').reset();$('orderId').value='';$('orderDate').value=today();$('orderItems').innerHTML='';$('orderModalTitle').textContent='Neue Bestellung';addOrderItem();updateTotal()}
+function editOrder(id){let o=data.orders.find(x=>x.id===id);if(!o)return;resetOrder();$('orderModalTitle').textContent='Bestellung bearbeiten';$('orderId').value=o.id;$('customer').value=o.customer;$('orderDate').value=o.date;$('address').value=o.address||'';$('orderStatus').value=o.status;$('paymentStatus').value=o.payment;$('orderNotes').value=o.notes||'';$('orderItems').innerHTML='';(o.items||[]).forEach(i=>addOrderItem(i));updateTotal();openModal('orderModal')}
+function newOrder(){resetOrder();openModal('orderModal')}
+$('newOrder').onclick=newOrder;$('newOrderTop').onclick=newOrder;
+$('orderForm').onsubmit=e=>{e.preventDefault();let items=[...$('orderItems').querySelectorAll('.item-row')].map(r=>{let id=r.querySelector('.item-product').value,p=data.products.find(x=>x.id===id);return{productId:id,name:p?.name||'Freies Produkt',variant:'',qty:Number(r.querySelector('.item-qty').value)||1,price:Number(r.querySelector('.item-price').value)||0}}).filter(i=>i.name&&i.qty>0);if(!items.length){alert('Bitte mindestens ein Produkt hinzufügen.');return}let id=$('orderId').value,old=data.orders.find(o=>o.id===id);let obj={id:id||uid(),customer:$('customer').value.trim(),date:$('orderDate').value,address:$('address').value.trim(),status:$('orderStatus').value,payment:$('paymentStatus').value,notes:$('orderNotes').value,items};if(old)Object.assign(old,obj);else data.orders.push(obj);save();closeModal('orderModal')};
+$('newProduct').onclick=()=>{ $('productForm').reset();$('productId').value='';$('productModalTitle').textContent='Produkt hinzufügen';openModal('productModal')};
+function editProduct(id){let p=data.products.find(x=>x.id===id);if(!p)return;$('productId').value=id;$('productName').value=p.name;$('productPrice').value=p.price;$('productCategory').value=p.category||'';$('productVariants').value=(p.variants||[]).join(', ');$('productDescription').value=p.description||'';$('productModalTitle').textContent='Produkt bearbeiten';openModal('productModal')}
+$('productForm').onsubmit=e=>{e.preventDefault();let id=$('productId').value,obj={id:id||uid(),name:$('productName').value.trim(),price:Number($('productPrice').value),category:$('productCategory').value.trim(),variants:$('productVariants').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('productDescription').value.trim()};let old=data.products.find(p=>p.id===id);if(old)Object.assign(old,obj);else data.products.push(obj);save();closeModal('productModal')};
+$('newExpense').onclick=()=>{$('expenseForm').reset();$('expenseDate').value=today();$('expenseOrder').innerHTML='<option value="">Allgemeine Ausgabe</option>'+data.orders.map(o=>`<option value="${o.id}">${esc(o.customer)} – ${esc(o.date)}</option>`).join('');openModal('expenseModal')};
+$('expenseForm').onsubmit=e=>{e.preventDefault();data.expenses.push({id:uid(),name:$('expenseName').value.trim(),amount:Number($('expenseAmount').value),category:$('expenseCategory').value,date:$('expenseDate').value,orderId:$('expenseOrder').value,note:$('expenseNote').value.trim()});save();closeModal('expenseModal')};
+function exportData(){let blob=new Blob([JSON.stringify({app:'Hōrness',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='horness-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
+$('exportBtn').onclick=exportData;$('backupTop').onclick=()=>{nav('backup')};
+$('importBtn').onclick=()=>{$('importFile').click()};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let parsed=JSON.parse(await f.text()),d=parsed.data||parsed;if(!Array.isArray(d.orders)||!Array.isArray(d.products)||!Array.isArray(d.expenses))throw Error();if(!confirm('Aktuelle Daten durch dieses Backup ersetzen?'))return;data=d;save();alert('Backup erfolgreich importiert.')}catch(err){alert('Die Datei ist kein gültiges Hōrness-Backup.')}e.target.value=''};
+$('clearBtn').onclick=()=>{if(confirm('Wirklich alle Bestellungen, Produkte und Ausgaben dauerhaft aus diesem Browser löschen?')){data={orders:[],products:[],expenses:[]};save()}};
+render();
+</script>
+</body></html>
