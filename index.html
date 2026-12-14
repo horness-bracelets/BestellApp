@@ -79,6 +79,22 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
  .field input[type="date"]{font-size:14px;padding:9px 6px}
 }
 
+
+/* Letzte Anpassungen */
+.nav-secondary{border-top:1px solid rgba(226,232,240,.13);margin-top:13px;padding-top:13px}
+.orders-toolbar{justify-content:center}
+.orders-toolbar>.btn{min-width:210px}
+.stat-icon{flex:0 0 34px}
+.stat-icon svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat-icon.euro-icon{font-size:19px;font-weight:600;line-height:1}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.field{min-width:0}
+.field input[type="date"]{box-sizing:border-box;inline-size:100%;width:100%;min-width:0;max-width:100%;min-inline-size:0;padding-inline:8px;-webkit-appearance:auto;appearance:auto}
+@media(max-width:650px){
+ .form-grid{grid-template-columns:minmax(0,1fr)}
+ .field input[type="date"]{width:100%;max-width:100%;min-width:0;padding-inline:6px;font-size:14px}
+}
+
 </style>
 </head>
 <body>
@@ -94,7 +110,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     <button data-page="year">Jahresübersicht</button>
   </nav>
   
-  <nav class="nav">
+  <nav class="nav nav-secondary">
     <button data-page="backup">Backup & Daten</button>
   </nav>
   
@@ -110,10 +126,10 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 
   <section class="page active" id="page-dashboard">
     <div class="grid stats">
-      <div class="card"><div class="stat-head">Bestellungen gesamt <span class="stat-icon">▤</span></div><div class="stat-value" id="statOrders">0</div></div>
-      <div class="card"><div class="stat-head">Offen <span class="stat-icon">◷</span></div><div class="stat-value" id="statOpen">0</div></div>
-      <div class="card"><div class="stat-head">Umsatz <span class="stat-icon">€</span></div><div class="stat-value money" id="statRevenue">0,00 €</div></div>
-      <div class="card"><div class="stat-head">Gewinn <span class="stat-icon">↗</span></div><div class="stat-value money" id="statProfit">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Bestellungen gesamt <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span></div><div class="stat-value" id="statOrders">0</div></div>
+      <div class="card"><div class="stat-head">Offen <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="stat-value" id="statOpen">0</div></div>
+      <div class="card"><div class="stat-head">Umsatz <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span></div><div class="stat-value money" id="statRevenue">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Gewinn <span class="stat-icon euro-icon" aria-hidden="true">€</span></div><div class="stat-value money" id="statProfit">0,00 €</div></div>
     </div>
     <div class="grid two">
       <div class="card recent-card"><div class="section-title">Letzte Bestellungen</div><div id="recentOrders"></div></div>
@@ -122,7 +138,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     </section>
 
   <section class="page" id="page-orders">
-    <div class="toolbar"><div class="search"><input id="orderSearch"></div><button class="btn primary" id="newOrder">＋ Neue Bestellung</button></div>
+    <div class="toolbar orders-toolbar"><button class="btn primary" id="newOrder">＋ Neue Bestellung</button></div>
     <div class="card"><div id="ordersTable"></div></div>
   </section>
 
@@ -301,14 +317,13 @@ function addMobileLabels(root){
  });
 }
 function renderOrders(){
- const q=($('orderSearch').value||'').toLowerCase(),list=[...data.orders].filter(o=>(o.customer+' '+o.status+' '+o.date).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
+ const list=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date));
  $('ordersTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Bestellung</th><th>Datum</th><th>Status</th><th>Zahlung</th><th>Betrag</th><th></th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${(o.items||[]).map(i=>esc(i.name)+(i.variant?' · '+esc(i.variant):'')+' × '+i.qty).join(', ')}</div></td><td>${esc(o.date)}</td><td><select class="inline-status" data-id="${o.id}" style="border:1px solid #e4e7ed;border-radius:7px;padding:6px;font-size:11px">${['Eingegangen','In Bearbeitung','Versandbereit','Versendet','Abgeschlossen'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small ${o.payment==='Bezahlt'?'soft':''}" data-pay="${o.id}">${esc(o.payment)}</button></td><td class="money positive">${signedMoney(total(o))}</td><td><div class="actions"><button class="btn small" data-edit-order="${o.id}">Bearbeiten</button><button class="btn small danger" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Keine Bestellungen gefunden</b></div>`;
  addMobileLabels($('ordersTable')); document.querySelectorAll('.inline-status').forEach(s=>s.onchange=()=>{let o=data.orders.find(x=>x.id===s.dataset.id);o.status=s.value;save()});
  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{let o=data.orders.find(x=>x.id===b.dataset.pay);o.payment=o.payment==='Bezahlt'?'Nicht bezahlt':'Bezahlt';save()});
  document.querySelectorAll('[data-edit-order]').forEach(b=>b.onclick=()=>editOrder(b.dataset.editOrder));
  document.querySelectorAll('[data-del-order]').forEach(b=>b.onclick=()=>{if(confirm('Diese Bestellung wirklich löschen?')){data.orders=data.orders.filter(o=>o.id!==b.dataset.delOrder);save()}});
 }
-$('orderSearch').addEventListener('input',renderOrders);
 $('yearSelect').addEventListener('change',renderYear);
 function renderProducts(){
  $('productsTable').innerHTML=data.products.length?`<div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Kategorie</th><th>Varianten</th><th>Preis</th><th></th></tr></thead><tbody>${data.products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.description||'')}</div></td><td>${esc(p.category||'–')}</td><td>${esc((p.variants||[]).join(', ')||'–')}</td><td class="money">${money(p.price)}</td><td><div class="actions"><button class="btn small" data-edit-product="${p.id}">Bearbeiten</button><button class="btn small danger" data-del-product="${p.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Produkte angelegt</b></div>`;
