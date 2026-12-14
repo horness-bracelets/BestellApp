@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#111827">
 <title>Hōrness – Verwaltung</title>
 <style>
-:root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#758096;--line:#e7eaf0;--accent:#4257d6;--accent2:#eef0ff;--green:#16845b;--amber:#a76513;--red:#bd4141;--shadow:0 8px 28px rgba(24,36,68,.06)}
+:root{--bg:#f6f7f8;--panel:#fff;--ink:#202631;--muted:#7b8492;--line:#e9ebef;--accent:#35465d;--accent2:#edf1f5;--green:#247653;--amber:#a66a22;--red:#b54747;--shadow:0 5px 22px rgba(26,36,50,.045)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:hidden}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:248px;background:#111827;color:#e8ebf3;padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{font-size:19px;font-weight:800;letter-spacing:2px;padding:4px 12px 30px}.brand small{display:block;color:#9aa5ba;font-size:10px;letter-spacing:2.5px;font-weight:600;margin-top:4px}.nav-label{font-size:10px;color:#8792a8;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px 9px}.nav button{width:100%;border:0;background:transparent;color:#aeb8ca;text-align:left;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#273248;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-foot{margin-top:auto;padding:16px 12px;color:#8792a8;font-size:12px}.main{flex:1;min-width:0;padding:26px clamp(16px,3vw,38px) 42px;max-width:1500px;margin:0 auto;width:100%;overflow-x:hidden}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:28px}.eyebrow{font-size:12px;color:var(--muted);margin-bottom:5px}.top h1{font-size:27px;margin:0;letter-spacing:-.7px}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.soft{background:var(--accent2);color:var(--accent);border-color:transparent}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 14px rgba(24,36,68,.035)}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600}.stat-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;color:var(--accent);display:grid;place-items:center}.stat-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:13px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.two{grid-template-columns:1.35fr 1fr}.section-title{font-size:16px;font-weight:750;margin:0 0 15px}.table-wrap{overflow-x:hidden;overflow-y:visible;width:100%;max-width:100%}table{table-layout:fixed;width:100%}th,td{white-space:normal;overflow-wrap:anywhere}td .actions{flex-wrap:wrap}td select{max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0f1f5;font-size:13px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-flex;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#f0f2f6;color:#667085}.pill.green{background:#e8f6ef;color:var(--green)}.pill.amber{background:#fff4e3;color:var(--amber)}.pill.blue{background:#edf0ff;color:#4257d6}.pill.red{background:#fff0f0;color:var(--red)}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}.search{max-width:330px;width:100%}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#59647a}.field input,.field select,.field textarea,.search input{border:1px solid #dfe3eb;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);width:100%;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #4257d61a}.field textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#11182780;display:none;align-items:center;justify-content:center;padding:12px;z-index:10;overflow:hidden;touch-action:pan-y}.modal.open{display:flex}.dialog{background:white;border-radius:15px;width:min(620px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding:20px;box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog-head h2{margin:0;font-size:20px}.x{border:0;background:#f1f3f7;border-radius:8px;width:34px;height:34px;font-size:20px}.item-row{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px 32px;gap:7px;align-items:end;margin-bottom:8px;min-width:0}.item-row>*{min-width:0}.item-row input,.item-row select{min-width:0;width:100%}.item-row button{height:39px}.empty{padding:35px 15px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.quick{display:flex;gap:8px;flex-wrap:wrap}.bar{height:8px;background:#edf0f5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);border-radius:20px}.mobile-menu{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}.money{font-variant-numeric:tabular-nums}.actions{display:flex;gap:6px}.small{padding:6px 9px;font-size:12px}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
-@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:270px;transform:translateX(-105%);transition:.22s;box-shadow:15px 0 45px #0002}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.main{padding:19px 14px 35px}.top{align-items:flex-start;margin-bottom:20px}.top h1{font-size:23px}.top-actions .btn:not(.primary){display:none}.stats{gap:10px}.card{padding:15px}.stat-value{font-size:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.item-row{grid-template-columns:1fr 65px 90px 32px}.toolbar{align-items:stretch}.search{max-width:none}.toolbar>.btn{width:100%}}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:flex}.sidebar{width:238px;background:#18212d;color:#e8ebf3;padding:25px 16px;display:flex;flex-direction:column;flex-shrink:0}.brand{font-size:19px;font-weight:800;letter-spacing:2px;padding:4px 12px 30px}.brand small{display:block;color:#9aa5ba;font-size:10px;letter-spacing:2.5px;font-weight:600;margin-top:4px}.nav-label{font-size:10px;color:#8792a8;text-transform:uppercase;letter-spacing:1.5px;padding:0 12px 9px}.nav button{width:100%;border:0;background:transparent;color:#aeb8ca;text-align:left;padding:12px;border-radius:10px;margin:2px 0;display:flex;gap:12px;align-items:center;font-weight:600}.nav button.active,.nav button:hover{background:#2a3748;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-foot{margin-top:auto;padding:16px 12px;color:#8792a8;font-size:12px}.main{flex:1;min-width:0;padding:25px clamp(16px,3vw,38px) 42px;max-width:1500px;margin:0 auto;width:100%;overflow-x:hidden}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.eyebrow{display:none}.top h1{font-size:26px;margin:0;letter-spacing:-.65px;font-weight:760}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:650;transition:background .15s,border-color .15s,transform .15s}.btn:active{transform:translateY(1px)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.soft{background:var(--accent2);color:var(--accent);border-color:transparent}.btn.danger{color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow)}.stat-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:600}.stat-icon{width:34px;height:34px;border-radius:10px;background:#f0f2ff;color:var(--accent);display:grid;place-items:center}.stat-value{font-size:28px;font-weight:800;letter-spacing:-1px;margin:13px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.two{grid-template-columns:1.35fr 1fr}.section-title{font-size:16px;font-weight:750;margin:0 0 15px}.table-wrap{overflow-x:hidden;overflow-y:visible;width:100%;max-width:100%}table{table-layout:fixed;width:100%}th,td{white-space:normal;overflow-wrap:anywhere}td .actions{flex-wrap:wrap}td select{max-width:100%}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;padding:10px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #f0f1f5;font-size:13px}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-flex;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;background:#f0f2f6;color:#667085}.pill.green{background:#e8f6ef;color:var(--green)}.pill.amber{background:#fff4e3;color:var(--amber)}.pill.blue{background:#edf0ff;color:#4257d6}.pill.red{background:#fff0f0;color:var(--red)}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap}.search{max-width:330px;width:100%}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:12px;font-weight:700;color:#59647a}.field input,.field select,.field textarea,.search input{border:1px solid #dfe3eb;border-radius:9px;padding:10px 11px;background:white;color:var(--ink);width:100%;outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #4257d61a}.field textarea{min-height:75px;resize:vertical}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#11182780;display:none;align-items:center;justify-content:center;padding:12px;z-index:10;overflow:hidden;touch-action:pan-y}.modal.open{display:flex}.dialog{background:white;border-radius:15px;width:min(620px,100%);max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;padding:20px;box-shadow:0 20px 70px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.dialog-head h2{margin:0;font-size:20px}.x{border:0;background:#f1f3f7;border-radius:8px;width:34px;height:34px;font-size:20px}.item-row{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px 32px;gap:7px;align-items:end;margin-bottom:8px;min-width:0}.item-row>*{min-width:0}.item-row input,.item-row select{min-width:0;width:100%}.item-row button{height:39px}.empty{padding:35px 15px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.quick{display:flex;gap:8px;flex-wrap:wrap}.bar{height:7px;background:#edf0f3;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#687b91;border-radius:20px}.year-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.year-toolbar select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 12px;color:var(--ink);font:inherit}.year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.month-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;min-width:0}.month-card.current{border-color:#aab6c5;background:#fbfcfd}.month-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.month-name{font-weight:750}.month-count{font-size:11px;color:var(--muted)}.month-revenue{font-size:19px;font-weight:780;letter-spacing:-.4px;margin-bottom:8px}.month-lines{display:grid;gap:5px;font-size:12px;color:var(--muted)}.month-lines span{display:flex;justify-content:space-between;gap:8px}.year-total{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.year-total .card{padding:15px}.year-total .stat-value{font-size:22px;margin:8px 0 0}.mobile-menu{display:none}.notice{font-size:12px;color:var(--muted);margin-top:12px}.money{font-variant-numeric:tabular-nums}.actions{display:flex;gap:6px}.small{padding:6px 9px;font-size:12px}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.year-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:20;left:0;top:0;bottom:0;width:270px;transform:translateX(-105%);transition:.22s;box-shadow:15px 0 45px #0002}.sidebar.open{transform:translateX(0)}.mobile-menu{display:inline-flex}.main{padding:19px 14px 35px}.top{align-items:center;margin-bottom:20px}.top h1{font-size:22px}.top-actions .btn:not(.primary){display:none}.stats{gap:10px}.card{padding:15px}.year-grid{grid-template-columns:1fr 1fr;gap:8px}.month-card{padding:11px}.month-revenue{font-size:16px}.year-total{gap:8px}.year-total .card{padding:12px}.year-total .stat-value{font-size:18px}.year-toolbar{margin-bottom:12px}.stat-value{font-size:24px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.item-row{grid-template-columns:1fr 65px 90px 32px}.toolbar{align-items:stretch}.search{max-width:none}.toolbar>.btn{width:100%}}
 
 @media(max-width:650px){
   html,body{width:100%;max-width:100%;overflow-x:hidden}
@@ -19,7 +19,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   .top{gap:8px}
   .top-actions{gap:6px}
   .top-actions .btn{padding:8px 10px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.year-grid{grid-template-columns:1fr 1fr}
   .stat-value{font-size:22px}
   .stat-head{font-size:11px;gap:5px}
   .card{padding:13px;border-radius:12px}
@@ -61,6 +61,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     <button data-page="orders"><span class="ico">▤</span>Bestellungen</button>
     <button data-page="products"><span class="ico">◇</span>Produkte</button>
     <button data-page="finance"><span class="ico">€</span>Finanzen</button>
+    <button data-page="year"><span class="ico">▦</span>Jahresübersicht</button>
   </nav>
   <div class="nav-label" style="margin-top:25px">Verwaltung</div>
   <nav class="nav">
@@ -72,7 +73,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   <header class="top">
     <div style="display:flex;gap:11px;align-items:flex-start">
       <button class="btn mobile-menu" id="menuBtn" aria-label="Menü öffnen">☰</button>
-      <div><div class="eyebrow">HŌRNESS / VERWALTUNG</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div><h1 id="pageTitle">Dashboard</h1></div>
     </div>
     <div class="top-actions"><button class="btn" id="backupTop">Backup</button><button class="btn primary" id="newOrderTop">＋ Neue Bestellung</button></div>
   </header>
@@ -109,6 +110,19 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     </div>
     <div class="toolbar"><div><div class="section-title" style="margin:0">Ausgaben</div></div><button class="btn primary" id="newExpense">＋ Ausgabe erfassen</button></div>
     <div class="card"><div id="expensesTable"></div></div>
+  </section>
+
+  <section class="page" id="page-year">
+    <div class="year-toolbar">
+      <div class="section-title" style="margin:0">Dein Jahr im Überblick</div>
+      <select id="yearSelect" aria-label="Jahr auswählen"></select>
+    </div>
+    <div class="year-total">
+      <div class="card"><div class="stat-head">Umsatz</div><div class="stat-value money" id="yearRevenue">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Kosten</div><div class="stat-value money" id="yearCosts">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Ergebnis</div><div class="stat-value money" id="yearProfit">0,00 €</div></div>
+    </div>
+    <div class="year-grid" id="yearMonths"></div>
   </section>
 
   <section class="page" id="page-backup">
@@ -177,16 +191,18 @@ function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{orders:[]
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
-function today(){return new Date().toISOString().slice(0,10)}
+function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function total(o){return (o.items||[]).reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0)}
 function costs(){return data.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
 function revenue(){return data.orders.reduce((s,o)=>s+total(o),0)}
 function statusClass(s){return s==='Abgeschlossen'||s==='Bezahlt'?'green':s==='Versendet'||s==='Versandbereit'?'blue':s==='In Bearbeitung'?'amber':'pill'}
 function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
-function nav(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',orders:'Bestellungen',products:'Produkte',finance:'Finanzen',backup:'Backup & Daten'})[page];$('sidebar').classList.remove('open');render()}
+function nav(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',orders:'Bestellungen',products:'Produkte',finance:'Finanzen',backup:'Backup & Daten',year:'Jahresübersicht'})[page];$('sidebar').classList.remove('open');render()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
 $('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
+document.addEventListener('click',e=>{if(window.innerWidth<=650&&$('sidebar').classList.contains('open')&&!$('sidebar').contains(e.target)&&!$('menuBtn').contains(e.target))$('sidebar').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('sidebar').classList.remove('open');document.querySelectorAll('.modal.open').forEach(m=>closeModal(m.id))}});
 function openModal(id){$(id).classList.add('open');document.body.style.overflow='hidden'}
 function closeModal(id){$(id).classList.remove('open');if(!document.querySelector('.modal.open'))document.body.style.overflow=''}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));
@@ -199,8 +215,43 @@ function render(){
  $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money">${money(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b>Lege deine erste Bestellung an.</div>`;
  const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+total(o),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
  $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b>${money(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b>${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b>${money(monthRev-monthCost)}</b></div><div class="bar"><span style="width:${monthRev?Math.max(3,Math.min(100,monthCost/monthRev*100)):0}%"></span></div><div class="notice">Balken zeigt Kosten im Verhältnis zum Umsatz.</div>`;
- renderOrders();renderProducts();renderExpenses();
+ renderOrders();renderProducts();renderExpenses();renderYear();
 }
+
+const monthNames=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+function renderYear(){
+  const years=new Set([String(new Date().getFullYear())]);
+  data.orders.forEach(o=>{if(o.date)years.add(o.date.slice(0,4))});
+  data.expenses.forEach(e=>{if(e.date)years.add(e.date.slice(0,4))});
+  const select=$('yearSelect');
+  const previous=select.value;
+  const sorted=[...years].sort((a,b)=>Number(b)-Number(a));
+  select.innerHTML=sorted.map(y=>`<option value="${y}">${y}</option>`).join('');
+  select.value=sorted.includes(previous)?previous:String(new Date().getFullYear());
+  const year=select.value;
+  const months=monthNames.map((name,index)=>{
+    const key=`${year}-${String(index+1).padStart(2,'0')}`;
+    const orders=data.orders.filter(o=>(o.date||'').startsWith(key));
+    const expenses=data.expenses.filter(e=>(e.date||'').startsWith(key));
+    const rev=orders.reduce((sum,o)=>sum+total(o),0);
+    const cost=expenses.reduce((sum,e)=>sum+Number(e.amount||0),0);
+    return {name,key,orders:orders.length,rev,cost,profit:rev-cost};
+  });
+  const rev=months.reduce((s,m)=>s+m.rev,0),cost=months.reduce((s,m)=>s+m.cost,0);
+  $('yearRevenue').textContent=money(rev);$('yearCosts').textContent=money(cost);$('yearProfit').textContent=money(rev-cost);
+  const max=Math.max(1,...months.map(m=>m.rev));
+  const currentKey=today().slice(0,7);
+  $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}">
+    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-count">${m.orders} ${m.orders===1?'Bestellung':'Bestellungen'}</span></div>
+    <div class="month-revenue money">${money(m.rev)}</div>
+    <div class="bar"><span style="width:${m.rev?Math.max(2,m.rev/max*100):0}%"></span></div>
+    <div class="month-lines" style="margin-top:11px">
+      <span><span>Kosten</span><b class="money">${money(m.cost)}</b></span>
+      <span><span>Ergebnis</span><b class="money">${money(m.profit)}</b></span>
+    </div>
+  </div>`).join('');
+}
+
 function addMobileLabels(root){
  root.querySelectorAll('table').forEach(table=>{
   const labels=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());
@@ -218,6 +269,7 @@ function renderOrders(){
  document.querySelectorAll('[data-del-order]').forEach(b=>b.onclick=()=>{if(confirm('Diese Bestellung wirklich löschen?')){data.orders=data.orders.filter(o=>o.id!==b.dataset.delOrder);save()}});
 }
 $('orderSearch').addEventListener('input',renderOrders);
+$('yearSelect').addEventListener('change',renderYear);
 function renderProducts(){
  $('productsTable').innerHTML=data.products.length?`<div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Kategorie</th><th>Varianten</th><th>Preis</th><th></th></tr></thead><tbody>${data.products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.description||'')}</div></td><td>${esc(p.category||'–')}</td><td>${esc((p.variants||[]).join(', ')||'–')}</td><td class="money">${money(p.price)}</td><td><div class="actions"><button class="btn small" data-edit-product="${p.id}">Bearbeiten</button><button class="btn small danger" data-del-product="${p.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Produkte angelegt</b>Lege Produkte an, um sie später in Bestellungen auszuwählen.</div>`;
  addMobileLabels($('productsTable')); document.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>editProduct(b.dataset.editProduct));
