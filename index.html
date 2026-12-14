@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#111827">
 <title>Hōrness – Verwaltung</title>
 <style>
@@ -100,6 +100,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 #orderDate,#expenseDate{display:block!important;box-sizing:border-box!important;width:100%!important;inline-size:100%!important;min-width:0!important;min-inline-size:0!important;max-width:100%!important;max-inline-size:100%!important;padding:10px 11px!important;flex:0 1 auto!important;appearance:none;-webkit-appearance:none;text-align:left!important;border-radius:9px!important}
 #orderDate::-webkit-calendar-picker-indicator,#expenseDate::-webkit-calendar-picker-indicator{margin:0;padding:0}
 @media(max-width:650px){#orderDate,#expenseDate{padding:10px 11px!important;font-size:14px!important}}
+
+/* Mobile: Eingaben bleiben beim Fokussieren maßstabsfest; nur der Dialog scrollt. */
+@media (max-width: 650px){
+  .modal,.dialog{touch-action:pan-y!important}
+  .dialog input,.dialog select,.dialog textarea,.dialog button,
+  .dialog .item-row input,.dialog .item-row select{font-size:16px!important}
+  .dialog{overflow-y:auto!important;-webkit-overflow-scrolling:touch;}
+}
+#orderDate,#expenseDate{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;appearance:none!important;-webkit-appearance:none!important}
 </style>
 </head>
 <body>
@@ -173,7 +182,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
       <div class="card"><div class="stat-head">Kosten</div><div class="stat-value money" id="yearCosts">0,00 €</div></div>
       <div class="card"><div class="stat-head">Ergebnis</div><div class="stat-value money" id="yearProfit">0,00 €</div></div>
     </div>
-    <div class="card year-chart-card"><div class="section-title" style="margin-bottom:7px">Monatsvergleich</div><div class="chart-legend"><span><i class="legend-dot revenue"></i>Umsatz</span><span><i class="legend-dot costs"></i>Kosten</span><span><i class="legend-dot profit"></i>Ergebnis</span></div><div id="yearChart" class="year-chart"></div></div><div class="year-grid" id="yearMonths"></div>
+    <div class="card year-chart-card"><div class="section-title" style="margin-bottom:7px">Monatsvergleich</div><div class="chart-legend"><span><i class="legend-dot profit"></i>Ergebnis</span></div><div id="yearChart" class="year-chart"></div></div><div class="year-grid" id="yearMonths"></div>
   </section>
 
   <section class="page" id="page-backup">
@@ -192,7 +201,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     <input type="hidden" id="orderId">
     <div class="form-grid">
       <div class="field"><label>Kundenname</label><input id="customer" required></div>
-      <div class="field"><label>Bestelldatum</label><input id="orderDate" type="date" required></div>
+      <div class="field"><label>Bestelldatum</label><input id="orderDate" type="text" inputmode="numeric" autocomplete="off" placeholder="TT.MM.JJJJ" maxlength="10" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" required></div>
       <div class="field full"><label>Lieferadresse</label><input id="address"></div>
       <div class="field"><label>Bearbeitungsstatus</label><select id="orderStatus"><option>Eingegangen</option><option>In Bearbeitung</option><option>Versandbereit</option><option>Versendet</option><option>Abgeschlossen</option></select></div>
       <div class="field"><label>Zahlungsstatus</label><select id="paymentStatus"><option>Nicht bezahlt</option><option>Bezahlt</option></select></div>
@@ -227,7 +236,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
       <div class="field"><label>Bezeichnung</label><input id="expenseName" required></div>
       <div class="field"><label>Betrag (€)</label><input id="expenseAmount" type="number" min="0.01" step=".01" required></div>
       <div class="field"><label>Kategorie</label><select id="expenseCategory"><option>Material</option><option>Verpackung</option><option>Versand</option><option>Sonstiges</option></select></div>
-      <div class="field"><label>Datum</label><input id="expenseDate" type="date" required></div>
+      <div class="field"><label>Datum</label><input id="expenseDate" type="text" inputmode="numeric" autocomplete="off" placeholder="TT.MM.JJJJ" maxlength="10" pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" required></div>
       <div class="field full"><label>Zuordnung</label><select id="expenseOrder"><option value="">Allgemeine Ausgabe</option></select></div>
       <div class="field full"><label>Notiz</label><input id="expenseNote"></div>
     </div>
@@ -245,6 +254,9 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
 function signedMoney(n){const value=Number(n)||0;return `${value<0?'−':'+'}${money(Math.abs(value))}`}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateToDE(iso){if(!/^\d{4}-\d{2}-\d{2}$/.test(iso||''))return iso||'';return `${iso.slice(8,10)}.${iso.slice(5,7)}.${iso.slice(0,4)}`}
+function dateToISO(de){const m=(de||'').trim().match(/^(\d{2})\.(\d{2})\.(\d{4})$/);if(!m)return '';const d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));if(d.getFullYear()!==Number(m[3])||d.getMonth()!==Number(m[2])-1||d.getDate()!==Number(m[1]))return '';return `${m[3]}-${m[2]}-${m[1]}`}
+function validManualDate(id){const iso=dateToISO($(id).value);if(!iso){alert('Bitte ein gültiges Datum im Format TT.MM.JJJJ eingeben.');$(id).focus();return ''}return iso}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function total(o){return (o.items||[]).reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0)+(Number(o.tip)||0)}
 function costs(){return data.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
@@ -292,21 +304,18 @@ function renderYear(){
   });
   const rev=months.reduce((s,m)=>s+m.rev,0),cost=months.reduce((s,m)=>s+m.cost,0);
   $('yearRevenue').textContent=signedMoney(rev);$('yearCosts').textContent='−'+money(cost);$('yearProfit').textContent=signedMoney(rev-cost);$('yearRevenue').className='stat-value money positive';$('yearCosts').className='stat-value money negative';$('yearProfit').className='stat-value money '+(rev-cost>=0?'positive':'negative');
-  const max=Math.max(1,...months.map(m=>Math.max(m.rev,m.cost,Math.max(0,m.profit))));
-  const W=720,H=145,L=8,R=8,T=8,B=22,PH=H-T-B,step=(W-L-R)/12,bw=Math.min(9,step*.22);
-  const y=v=>T+PH-(Math.max(0,v)/max)*PH;
-  const grid=[0,.5,1].map(t=>`<line class="chart-grid" x1="${L}" y1="${T+PH*t}" x2="${W-R}" y2="${T+PH*t}"/>`).join('');
+  const maxAbs=Math.max(1,...months.map(m=>Math.abs(m.profit)));
+  const W=720,H=145,L=8,R=8,T=10,B=22,PH=H-T-B,step=(W-L-R)/12,bw=Math.min(22,step*.46),zero=T+PH/2,scale=(PH/2-5)/maxAbs;
+  const grid=[0,1,2].map(i=>{const yy=T+(PH/2)*i;return `<line class="chart-grid" x1="${L}" y1="${yy}" x2="${W-R}" y2="${yy}"/>`}).join('');
   const labels=['J','F','M','A','M','J','J','A','S','O','N','D'];
-  const bars=months.map((m,i)=>{const x=L+step*(i+.5),rh=T+PH-y(m.rev),ch=T+PH-y(m.cost);return `<rect x="${x-bw-1}" y="${y(m.rev)}" width="${bw}" height="${rh}" rx="2" fill="#687b91"/><rect x="${x+1}" y="${y(m.cost)}" width="${bw}" height="${ch}" rx="2" fill="#c5ccd5"/><text class="chart-label" x="${x}" y="${H-6}" text-anchor="middle">${labels[i]}</text>`}).join('');
-  const points=months.map((m,i)=>`${L+step*(i+.5)},${y(Math.max(0,m.profit))}`).join(' ');
-  const dots=months.map((m,i)=>`<circle cx="${L+step*(i+.5)}" cy="${y(Math.max(0,m.profit))}" r="2.2" fill="#9aa88f"/>`).join('');
-  $('yearChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monatsvergleich Umsatz, Kosten und Ergebnis">${grid}${bars}<polyline points="${points}" fill="none" stroke="#9aa88f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${dots}</svg>`;
+  const bars=months.map((m,i)=>{const x=L+step*(i+.5),h=Math.abs(m.profit)*scale,y=m.profit>=0?zero-h:zero,fill=m.profit>=0?'#247653':'#b54747';return `<rect x="${x-bw/2}" y="${y}" width="${bw}" height="${Math.max(1,h)}" rx="3" fill="${fill}"/><text class="chart-label" x="${x}" y="${H-6}" text-anchor="middle">${labels[i]}</text>`}).join('');
+  $('yearChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monatliches Ergebnis aus Einnahmen abzüglich Ausgaben">${grid}${bars}</svg>`;
 
   const currentKey=today().slice(0,7);
   $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}">
-    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-count">${m.orders} ${m.orders===1?'Bestellung':'Bestellungen'}</span></div>
+    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-count">${m.orders} Orders</span></div>
     <div class="month-revenue money positive">${signedMoney(m.rev)}</div>
-    <div class="bar"><span style="width:${m.rev?Math.max(2,m.rev/max*100):0}%"></span></div>
+    <div class="bar"><span style="width:${m.rev?Math.max(2,m.rev/Math.max(1,...months.map(x=>x.rev))*100):0}%"></span></div>
     <div class="month-lines" style="margin-top:11px">
       <span><span>Kosten</span><b class="money negative">−${money(m.cost)}</b></span>
       <span><span>Ergebnis</span><b class="money ${m.profit>=0?'positive':'negative'}">${signedMoney(m.profit)}</b></span>
@@ -353,16 +362,16 @@ function addOrderItem(item={}){
 }
 function updateTotal(){let sum=[...$('orderItems').querySelectorAll('.item-row')].reduce((s,r)=>s+(Number(r.querySelector('.item-price').value)||0)*(Number(r.querySelector('.item-qty').value)||0),0)+(Number($('orderTip').value)||0);$('orderTotal').textContent=money(sum)}
 $('addItem').onclick=()=>{if(!data.products.length){alert('Lege zuerst mindestens ein Produkt an.');return}addOrderItem();updateTotal()};
-function resetOrder(){ $('orderForm').reset();$('orderId').value='';$('orderDate').value=today();$('orderTip').value='';$('orderItems').innerHTML='';$('orderModalTitle').textContent='Neue Bestellung';addOrderItem();updateTotal()}
-function editOrder(id){let o=data.orders.find(x=>x.id===id);if(!o)return;resetOrder();$('orderModalTitle').textContent='Bestellung bearbeiten';$('orderId').value=o.id;$('customer').value=o.customer;$('orderDate').value=o.date;$('address').value=o.address||'';$('orderStatus').value=o.status;$('paymentStatus').value=o.payment;$('orderTip').value=Number(o.tip)||'';$('orderNotes').value=o.notes||'';$('orderItems').innerHTML='';(o.items||[]).forEach(i=>addOrderItem(i));updateTotal();openModal('orderModal')}
+function resetOrder(){ $('orderForm').reset();$('orderId').value='';$('orderDate').value=dateToDE(today());$('orderTip').value='';$('orderItems').innerHTML='';$('orderModalTitle').textContent='Neue Bestellung';addOrderItem();updateTotal()}
+function editOrder(id){let o=data.orders.find(x=>x.id===id);if(!o)return;resetOrder();$('orderModalTitle').textContent='Bestellung bearbeiten';$('orderId').value=o.id;$('customer').value=o.customer;$('orderDate').value=dateToDE(o.date);$('address').value=o.address||'';$('orderStatus').value=o.status;$('paymentStatus').value=o.payment;$('orderTip').value=Number(o.tip)||'';$('orderNotes').value=o.notes||'';$('orderItems').innerHTML='';(o.items||[]).forEach(i=>addOrderItem(i));updateTotal();openModal('orderModal')}
 function newOrder(){resetOrder();openModal('orderModal')}
 $('newOrder').onclick=newOrder;$('newOrderTop').onclick=newOrder;$('orderTip').addEventListener('input',updateTotal);
-$('orderForm').onsubmit=e=>{e.preventDefault();let items=[...$('orderItems').querySelectorAll('.item-row')].map(r=>{let id=r.querySelector('.item-product').value,p=data.products.find(x=>x.id===id);return{productId:id,name:p?.name||'Freies Produkt',variant:r.querySelector('.item-variant')?.value||'',qty:Number(r.querySelector('.item-qty').value)||1,price:Number(r.querySelector('.item-price').value)||0}}).filter(i=>i.name&&i.qty>0);if(!items.length){alert('Bitte mindestens ein Produkt hinzufügen.');return}let id=$('orderId').value,old=data.orders.find(o=>o.id===id);let obj={id:id||uid(),customer:$('customer').value.trim(),date:$('orderDate').value,address:$('address').value.trim(),status:$('orderStatus').value,payment:$('paymentStatus').value,notes:$('orderNotes').value,tip:Number($('orderTip').value)||0,items};if(old)Object.assign(old,obj);else data.orders.push(obj);save();closeModal('orderModal')};
+$('orderForm').onsubmit=e=>{e.preventDefault();let items=[...$('orderItems').querySelectorAll('.item-row')].map(r=>{let id=r.querySelector('.item-product').value,p=data.products.find(x=>x.id===id);return{productId:id,name:p?.name||'Freies Produkt',variant:r.querySelector('.item-variant')?.value||'',qty:Number(r.querySelector('.item-qty').value)||1,price:Number(r.querySelector('.item-price').value)||0}}).filter(i=>i.name&&i.qty>0);if(!items.length){alert('Bitte mindestens ein Produkt hinzufügen.');return}let orderISO=validManualDate('orderDate');if(!orderISO)return;let id=$('orderId').value,old=data.orders.find(o=>o.id===id);let obj={id:id||uid(),customer:$('customer').value.trim(),date:orderISO,address:$('address').value.trim(),status:$('orderStatus').value,payment:$('paymentStatus').value,notes:$('orderNotes').value,tip:Number($('orderTip').value)||0,items};if(old)Object.assign(old,obj);else data.orders.push(obj);save();closeModal('orderModal')};
 $('newProduct').onclick=()=>{ $('productForm').reset();$('productId').value='';$('productModalTitle').textContent='Produkt hinzufügen';openModal('productModal')};
 function editProduct(id){let p=data.products.find(x=>x.id===id);if(!p)return;$('productId').value=id;$('productName').value=p.name;$('productPrice').value=p.price;$('productCategory').value=p.category||'';$('productVariants').value=(p.variants||[]).join(', ');$('productDescription').value=p.description||'';$('productModalTitle').textContent='Produkt bearbeiten';openModal('productModal')}
 $('productForm').onsubmit=e=>{e.preventDefault();let id=$('productId').value,obj={id:id||uid(),name:$('productName').value.trim(),price:Number($('productPrice').value),category:$('productCategory').value.trim(),variants:$('productVariants').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('productDescription').value.trim()};let old=data.products.find(p=>p.id===id);if(old)Object.assign(old,obj);else data.products.push(obj);save();closeModal('productModal')};
-$('newExpense').onclick=()=>{$('expenseForm').reset();$('expenseDate').value=today();$('expenseOrder').innerHTML='<option value="">Allgemeine Ausgabe</option>'+data.orders.map(o=>`<option value="${o.id}">${esc(o.customer)} – ${esc(o.date)}</option>`).join('');openModal('expenseModal')};
-$('expenseForm').onsubmit=e=>{e.preventDefault();data.expenses.push({id:uid(),name:$('expenseName').value.trim(),amount:Number($('expenseAmount').value),category:$('expenseCategory').value,date:$('expenseDate').value,orderId:$('expenseOrder').value,note:$('expenseNote').value.trim()});save();closeModal('expenseModal')};
+$('newExpense').onclick=()=>{$('expenseForm').reset();$('expenseDate').value=dateToDE(today());$('expenseOrder').innerHTML='<option value="">Allgemeine Ausgabe</option>'+data.orders.map(o=>`<option value="${o.id}">${esc(o.customer)} – ${esc(o.date)}</option>`).join('');openModal('expenseModal')};
+$('expenseForm').onsubmit=e=>{e.preventDefault();let expenseISO=validManualDate('expenseDate');if(!expenseISO)return;data.expenses.push({id:uid(),name:$('expenseName').value.trim(),amount:Number($('expenseAmount').value),category:$('expenseCategory').value,date:expenseISO,orderId:$('expenseOrder').value,note:$('expenseNote').value.trim()});save();closeModal('expenseModal')};
 function exportData(){let blob=new Blob([JSON.stringify({app:'Hōrness',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='horness-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
 $('exportBtn').onclick=exportData;$('backupTop').onclick=()=>{nav('backup')};
 $('importBtn').onclick=()=>{$('importFile').click()};
