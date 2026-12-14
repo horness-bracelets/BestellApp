@@ -49,29 +49,59 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   .notice{display:none}
 }
 
+
+/* Feinschliff der persönlichen Oberfläche */
+.top{min-height:42px;align-items:center;margin-bottom:25px}
+.top-left{display:flex;align-items:center;gap:11px;min-width:0}
+.top h1{font-size:16px;line-height:1.2;letter-spacing:0;font-weight:700}
+.top-actions .btn,.top-left .btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+.mobile-menu{width:42px;height:42px;min-width:42px;padding:0;font-size:0;line-height:1}
+.mobile-menu:before{content:"";width:19px;height:15px;display:block;background:linear-gradient(to bottom,var(--ink) 0 2px,transparent 2px 6px,var(--ink) 6px 8px,transparent 8px 13px,var(--ink) 13px 15px)}
+.stat-icon{font-size:20px;line-height:1}
+.stat-note,.notice{display:none!important}
+.nav button{gap:0}
+.nav .ico{display:none}
+.recent-card{padding:12px 14px}
+.recent-card .section-title{margin-bottom:7px}
+.recent-card td{padding-top:8px;padding-bottom:8px}
+.positive{color:var(--green)!important}
+.negative{color:var(--red)!important}
+.form-grid>.field{min-width:0}
+.field input[type="date"]{display:block;width:100%;max-width:100%;min-width:0;min-inline-size:0;padding-right:8px}
+@media(max-width:650px){
+ .top{align-items:center}
+ .top h1{font-size:16px;line-height:1.2}
+ .top-left{align-items:center;gap:10px}
+ .mobile-menu{width:42px;height:42px;min-width:42px}
+ .top-actions .btn{min-height:42px}
+ .recent-card{padding:10px}
+ .recent-card .section-title{margin-bottom:5px}
+ .field input[type="date"]{font-size:14px;padding:9px 6px}
+}
+
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand">HŌRNESS<small>BUSINESS MANAGER</small></div>
-  <div class="nav-label">Arbeitsbereich</div>
+  <div class="brand">HŌRNESS</div>
+  
   <nav class="nav">
-    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
-    <button data-page="orders"><span class="ico">▤</span>Bestellungen</button>
-    <button data-page="products"><span class="ico">◇</span>Produkte</button>
-    <button data-page="finance"><span class="ico">€</span>Finanzen</button>
-    <button data-page="year"><span class="ico">▦</span>Jahresübersicht</button>
+    <button class="active" data-page="dashboard">Dashboard</button>
+    <button data-page="orders">Bestellungen</button>
+    <button data-page="products">Produkte</button>
+    <button data-page="finance">Finanzen</button>
+    <button data-page="year">Jahresübersicht</button>
   </nav>
-  <div class="nav-label" style="margin-top:25px">Verwaltung</div>
+  
   <nav class="nav">
-    <button data-page="backup"><span class="ico">⇧</span>Backup & Daten</button>
+    <button data-page="backup">Backup & Daten</button>
   </nav>
-  <div class="side-foot">Persönliche Verwaltung<br>Lokale Speicherung auf diesem Gerät</div>
+  
 </aside>
 <main class="main">
   <header class="top">
-    <div style="display:flex;gap:11px;align-items:flex-start">
+    <div class="top-left">
       <button class="btn mobile-menu" id="menuBtn" aria-label="Menü öffnen">☰</button>
       <div><h1 id="pageTitle">Dashboard</h1></div>
     </div>
@@ -80,24 +110,24 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 
   <section class="page active" id="page-dashboard">
     <div class="grid stats">
-      <div class="card"><div class="stat-head">Bestellungen gesamt <span class="stat-icon">▤</span></div><div class="stat-value" id="statOrders">0</div><div class="stat-note">Alle erfassten Bestellungen</div></div>
-      <div class="card"><div class="stat-head">Offen <span class="stat-icon">◷</span></div><div class="stat-value" id="statOpen">0</div><div class="stat-note">Noch nicht abgeschlossen</div></div>
-      <div class="card"><div class="stat-head">Umsatz <span class="stat-icon">€</span></div><div class="stat-value money" id="statRevenue">0,00 €</div><div class="stat-note">Erfasster Bestellumsatz</div></div>
-      <div class="card"><div class="stat-head">Gewinn <span class="stat-icon">↗</span></div><div class="stat-value money" id="statProfit">0,00 €</div><div class="stat-note">Umsatz abzüglich erfasster Kosten</div></div>
+      <div class="card"><div class="stat-head">Bestellungen gesamt <span class="stat-icon">▤</span></div><div class="stat-value" id="statOrders">0</div></div>
+      <div class="card"><div class="stat-head">Offen <span class="stat-icon">◷</span></div><div class="stat-value" id="statOpen">0</div></div>
+      <div class="card"><div class="stat-head">Umsatz <span class="stat-icon">€</span></div><div class="stat-value money" id="statRevenue">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Gewinn <span class="stat-icon">↗</span></div><div class="stat-value money" id="statProfit">0,00 €</div></div>
     </div>
     <div class="grid two">
-      <div class="card"><div class="section-title">Letzte Bestellungen</div><div id="recentOrders"></div></div>
+      <div class="card recent-card"><div class="section-title">Letzte Bestellungen</div><div id="recentOrders"></div></div>
       <div class="card"><div class="section-title">Monatsübersicht</div><div id="monthSummary"></div></div>
     </div>
     </section>
 
   <section class="page" id="page-orders">
-    <div class="toolbar"><div class="search"><input id="orderSearch" placeholder="Bestellungen oder Kunden suchen …"></div><button class="btn primary" id="newOrder">＋ Neue Bestellung</button></div>
+    <div class="toolbar"><div class="search"><input id="orderSearch"></div><button class="btn primary" id="newOrder">＋ Neue Bestellung</button></div>
     <div class="card"><div id="ordersTable"></div></div>
   </section>
 
   <section class="page" id="page-products">
-    <div class="toolbar"><div><div class="section-title" style="margin:0">Dein Sortiment</div></div><button class="btn primary" id="newProduct">＋ Produkt hinzufügen</button></div>
+    <div class="toolbar"><div><div class="section-title" style="margin:0">Produkte</div></div><button class="btn primary" id="newProduct">＋ Produkt hinzufügen</button></div>
     <div class="card"><div id="productsTable"></div></div>
   </section>
 
@@ -105,7 +135,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     <div class="grid stats">
       <div class="card"><div class="stat-head">Gesamtumsatz</div><div class="stat-value money" id="finRevenue">0,00 €</div></div>
       <div class="card"><div class="stat-head">Erfasste Kosten</div><div class="stat-value money" id="finCosts">0,00 €</div></div>
-      <div class="card"><div class="stat-head">Gewinn (vorläufig)</div><div class="stat-value money" id="finProfit">0,00 €</div></div>
+      <div class="card"><div class="stat-head">Gewinn</div><div class="stat-value money" id="finProfit">0,00 €</div></div>
       <div class="card"><div class="stat-head">Offene Zahlungen</div><div class="stat-value money" id="finUnpaid">0,00 €</div></div>
     </div>
     <div class="toolbar"><div><div class="section-title" style="margin:0">Ausgaben</div></div><button class="btn primary" id="newExpense">＋ Ausgabe erfassen</button></div>
@@ -114,7 +144,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 
   <section class="page" id="page-year">
     <div class="year-toolbar">
-      <div class="section-title" style="margin:0">Dein Jahr im Überblick</div>
+      <div class="section-title" style="margin:0">Jahresübersicht</div>
       <select id="yearSelect" aria-label="Jahr auswählen"></select>
     </div>
     <div class="year-total">
@@ -130,7 +160,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
       <div class="card"><div class="section-title">Daten sichern</div><button class="btn primary" id="exportBtn">↓ Backup herunterladen</button></div>
       <div class="card"><div class="section-title">Backup wiederherstellen</div><input type="file" id="importFile" accept="application/json"><div style="margin-top:12px"><button class="btn" id="importBtn">Backup importieren</button></div></div>
     </div>
-    <div class="card" style="margin-top:16px"><div class="section-title">Speicherhinweis</div><button class="btn danger" id="clearBtn">Alle App-Daten löschen</button></div>
+    <div class="card" style="margin-top:16px"><div class="section-title">Daten löschen</div><button class="btn danger" id="clearBtn">Alle App-Daten löschen</button></div>
   </section>
 </main>
 </div>
@@ -140,15 +170,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   <form id="orderForm">
     <input type="hidden" id="orderId">
     <div class="form-grid">
-      <div class="field"><label>Kundenname</label><input id="customer" required placeholder="Vor- und Nachname"></div>
+      <div class="field"><label>Kundenname</label><input id="customer" required></div>
       <div class="field"><label>Bestelldatum</label><input id="orderDate" type="date" required></div>
-      <div class="field full"><label>Lieferadresse</label><input id="address" placeholder="Straße, Hausnummer, PLZ, Ort"></div>
+      <div class="field full"><label>Lieferadresse</label><input id="address"></div>
       <div class="field"><label>Bearbeitungsstatus</label><select id="orderStatus"><option>Eingegangen</option><option>In Bearbeitung</option><option>Versandbereit</option><option>Versendet</option><option>Abgeschlossen</option></select></div>
       <div class="field"><label>Zahlungsstatus</label><select id="paymentStatus"><option>Nicht bezahlt</option><option>Bezahlt</option></select></div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px"><b style="font-size:13px">Bestellte Produkte</b><button type="button" class="btn soft small" id="addItem">＋ Produkt hinzufügen</button></div>
     <div id="orderItems"></div>
-    <div class="field full"><label>Notizen</label><textarea id="orderNotes" placeholder="Besondere Wünsche, Farben, Hinweise …"></textarea></div>
+    <div class="field full"><label>Notizen</label><textarea id="orderNotes"></textarea></div>
     <div style="display:flex;justify-content:space-between;align-items:center;background:#f5f6fb;padding:13px;border-radius:10px;margin-bottom:16px"><b>Gesamtpreis</b><b class="money" id="orderTotal">0,00 €</b></div>
     <button class="btn primary" style="width:100%" type="submit">Bestellung speichern</button>
   </form>
@@ -157,12 +187,12 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 <div class="modal" id="productModal"><div class="dialog">
   <div class="dialog-head"><h2 id="productModalTitle">Produkt hinzufügen</h2><button class="x" data-close="productModal">×</button></div>
   <form id="productForm"><input type="hidden" id="productId">
-    <div class="field"><label>Produktname</label><input id="productName" required placeholder="z. B. Classic Armband"></div>
+    <div class="field"><label>Produktname</label><input id="productName" required></div>
     <div class="form-grid">
-      <div class="field"><label>Verkaufspreis (€)</label><input id="productPrice" type="number" min="0" step=".01" required placeholder="19,90"></div>
-      <div class="field"><label>Kategorie</label><input id="productCategory" placeholder="z. B. Armband"></div>
-      <div class="field full"><label>Varianten</label><input id="productVariants" placeholder="z. B. Schwarz, Silber, Gold (durch Komma trennen)"></div>
-      <div class="field full"><label>Beschreibung</label><textarea id="productDescription" placeholder="Optionale Produktbeschreibung"></textarea></div>
+      <div class="field"><label>Verkaufspreis (€)</label><input id="productPrice" type="number" min="0" step=".01" required></div>
+      <div class="field"><label>Kategorie</label><input id="productCategory"></div>
+      <div class="field full"><label>Varianten</label><input id="productVariants"></div>
+      <div class="field full"><label>Beschreibung</label><textarea id="productDescription"></textarea></div>
     </div>
     <button class="btn primary" style="width:100%">Produkt speichern</button>
   </form>
@@ -172,12 +202,12 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   <div class="dialog-head"><h2>Ausgabe erfassen</h2><button class="x" data-close="expenseModal">×</button></div>
   <form id="expenseForm">
     <div class="form-grid">
-      <div class="field"><label>Bezeichnung</label><input id="expenseName" required placeholder="z. B. Verpackungsmaterial"></div>
-      <div class="field"><label>Betrag (€)</label><input id="expenseAmount" type="number" min="0.01" step=".01" required placeholder="12,50"></div>
+      <div class="field"><label>Bezeichnung</label><input id="expenseName" required></div>
+      <div class="field"><label>Betrag (€)</label><input id="expenseAmount" type="number" min="0.01" step=".01" required></div>
       <div class="field"><label>Kategorie</label><select id="expenseCategory"><option>Material</option><option>Verpackung</option><option>Versand</option><option>Sonstiges</option></select></div>
       <div class="field"><label>Datum</label><input id="expenseDate" type="date" required></div>
       <div class="field full"><label>Zuordnung</label><select id="expenseOrder"><option value="">Allgemeine Ausgabe</option></select></div>
-      <div class="field full"><label>Notiz</label><input id="expenseNote" placeholder="Optional"></div>
+      <div class="field full"><label>Notiz</label><input id="expenseNote"></div>
     </div>
     <button class="btn primary" style="width:100%">Ausgabe speichern</button>
   </form>
@@ -191,6 +221,7 @@ function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{orders:[]
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function money(n){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(Number(n)||0)}
+function signedMoney(n){const value=Number(n)||0;return `${value<0?'−':'+'}${money(Math.abs(value))}`}
 function today(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function total(o){return (o.items||[]).reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0)}
@@ -209,12 +240,12 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
 function render(){
  const rev=revenue(),cost=costs(),profit=rev-cost,open=data.orders.filter(o=>o.status!=='Abgeschlossen').length;
- $('statOrders').textContent=data.orders.length;$('statOpen').textContent=open;$('statRevenue').textContent=money(rev);$('statProfit').textContent=money(profit);
- $('finRevenue').textContent=money(rev);$('finCosts').textContent=money(cost);$('finProfit').textContent=money(profit);$('finUnpaid').textContent=money(data.orders.filter(o=>o.payment!=='Bezahlt').reduce((s,o)=>s+total(o),0));
+ $('statOrders').textContent=data.orders.length;$('statOpen').textContent=open;$('statRevenue').textContent=signedMoney(rev);$('statProfit').textContent=signedMoney(profit);$('statRevenue').className='stat-value money positive';$('statProfit').className='stat-value money '+(profit>=0?'positive':'negative');
+ $('finRevenue').textContent=signedMoney(rev);$('finCosts').textContent='−'+money(cost);$('finProfit').textContent=signedMoney(profit);$('finUnpaid').textContent=money(data.orders.filter(o=>o.payment!=='Bezahlt').reduce((s,o)=>s+total(o),0));$('finRevenue').className='stat-value money positive';$('finCosts').className='stat-value money negative';$('finProfit').className='stat-value money '+(profit>=0?'positive':'negative');
  const recent=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
- $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money">${money(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b>Lege deine erste Bestellung an.</div>`;
+ $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money positive">${signedMoney(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b></div>`;
  const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+total(o),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
- $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b>${money(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b>${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b>${money(monthRev-monthCost)}</b></div><div class="bar"><span style="width:${monthRev?Math.max(3,Math.min(100,monthCost/monthRev*100)):0}%"></span></div><div class="notice">Balken zeigt Kosten im Verhältnis zum Umsatz.</div>`;
+ $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b class="positive">${signedMoney(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b class="negative">−${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b class="${monthRev-monthCost>=0?'positive':'negative'}">${signedMoney(monthRev-monthCost)}</b></div><div class="bar"><span style="width:${monthRev?Math.max(3,Math.min(100,monthCost/monthRev*100)):0}%"></span></div>`;
  renderOrders();renderProducts();renderExpenses();renderYear();
 }
 
@@ -238,7 +269,7 @@ function renderYear(){
     return {name,key,orders:orders.length,rev,cost,profit:rev-cost};
   });
   const rev=months.reduce((s,m)=>s+m.rev,0),cost=months.reduce((s,m)=>s+m.cost,0);
-  $('yearRevenue').textContent=money(rev);$('yearCosts').textContent=money(cost);$('yearProfit').textContent=money(rev-cost);
+  $('yearRevenue').textContent=signedMoney(rev);$('yearCosts').textContent='−'+money(cost);$('yearProfit').textContent=signedMoney(rev-cost);$('yearRevenue').className='stat-value money positive';$('yearCosts').className='stat-value money negative';$('yearProfit').className='stat-value money '+(rev-cost>=0?'positive':'negative');
   const max=Math.max(1,...months.map(m=>Math.max(m.rev,m.cost,Math.max(0,m.profit))));
   const W=720,H=145,L=8,R=8,T=8,B=22,PH=H-T-B,step=(W-L-R)/12,bw=Math.min(9,step*.22);
   const y=v=>T+PH-(Math.max(0,v)/max)*PH;
@@ -252,11 +283,11 @@ function renderYear(){
   const currentKey=today().slice(0,7);
   $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}">
     <div class="month-head"><span class="month-name">${m.name}</span><span class="month-count">${m.orders} ${m.orders===1?'Bestellung':'Bestellungen'}</span></div>
-    <div class="month-revenue money">${money(m.rev)}</div>
+    <div class="month-revenue money positive">${signedMoney(m.rev)}</div>
     <div class="bar"><span style="width:${m.rev?Math.max(2,m.rev/max*100):0}%"></span></div>
     <div class="month-lines" style="margin-top:11px">
-      <span><span>Kosten</span><b class="money">${money(m.cost)}</b></span>
-      <span><span>Ergebnis</span><b class="money">${money(m.profit)}</b></span>
+      <span><span>Kosten</span><b class="money negative">−${money(m.cost)}</b></span>
+      <span><span>Ergebnis</span><b class="money ${m.profit>=0?'positive':'negative'}">${signedMoney(m.profit)}</b></span>
     </div>
   </div>`).join('');
 }
@@ -271,7 +302,7 @@ function addMobileLabels(root){
 }
 function renderOrders(){
  const q=($('orderSearch').value||'').toLowerCase(),list=[...data.orders].filter(o=>(o.customer+' '+o.status+' '+o.date).toLowerCase().includes(q)).sort((a,b)=>b.date.localeCompare(a.date));
- $('ordersTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Bestellung</th><th>Datum</th><th>Status</th><th>Zahlung</th><th>Betrag</th><th></th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${(o.items||[]).map(i=>esc(i.name)+(i.variant?' · '+esc(i.variant):'')+' × '+i.qty).join(', ')}</div></td><td>${esc(o.date)}</td><td><select class="inline-status" data-id="${o.id}" style="border:1px solid #e4e7ed;border-radius:7px;padding:6px;font-size:11px">${['Eingegangen','In Bearbeitung','Versandbereit','Versendet','Abgeschlossen'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small ${o.payment==='Bezahlt'?'soft':''}" data-pay="${o.id}">${esc(o.payment)}</button></td><td class="money">${money(total(o))}</td><td><div class="actions"><button class="btn small" data-edit-order="${o.id}">Bearbeiten</button><button class="btn small danger" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Keine Bestellungen gefunden</b>Erstelle eine neue Bestellung über den Button oben.</div>`;
+ $('ordersTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Bestellung</th><th>Datum</th><th>Status</th><th>Zahlung</th><th>Betrag</th><th></th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${(o.items||[]).map(i=>esc(i.name)+(i.variant?' · '+esc(i.variant):'')+' × '+i.qty).join(', ')}</div></td><td>${esc(o.date)}</td><td><select class="inline-status" data-id="${o.id}" style="border:1px solid #e4e7ed;border-radius:7px;padding:6px;font-size:11px">${['Eingegangen','In Bearbeitung','Versandbereit','Versendet','Abgeschlossen'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small ${o.payment==='Bezahlt'?'soft':''}" data-pay="${o.id}">${esc(o.payment)}</button></td><td class="money positive">${signedMoney(total(o))}</td><td><div class="actions"><button class="btn small" data-edit-order="${o.id}">Bearbeiten</button><button class="btn small danger" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Keine Bestellungen gefunden</b></div>`;
  addMobileLabels($('ordersTable')); document.querySelectorAll('.inline-status').forEach(s=>s.onchange=()=>{let o=data.orders.find(x=>x.id===s.dataset.id);o.status=s.value;save()});
  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{let o=data.orders.find(x=>x.id===b.dataset.pay);o.payment=o.payment==='Bezahlt'?'Nicht bezahlt':'Bezahlt';save()});
  document.querySelectorAll('[data-edit-order]').forEach(b=>b.onclick=()=>editOrder(b.dataset.editOrder));
@@ -280,12 +311,12 @@ function renderOrders(){
 $('orderSearch').addEventListener('input',renderOrders);
 $('yearSelect').addEventListener('change',renderYear);
 function renderProducts(){
- $('productsTable').innerHTML=data.products.length?`<div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Kategorie</th><th>Varianten</th><th>Preis</th><th></th></tr></thead><tbody>${data.products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.description||'')}</div></td><td>${esc(p.category||'–')}</td><td>${esc((p.variants||[]).join(', ')||'–')}</td><td class="money">${money(p.price)}</td><td><div class="actions"><button class="btn small" data-edit-product="${p.id}">Bearbeiten</button><button class="btn small danger" data-del-product="${p.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Produkte angelegt</b>Lege Produkte an, um sie später in Bestellungen auszuwählen.</div>`;
+ $('productsTable').innerHTML=data.products.length?`<div class="table-wrap"><table><thead><tr><th>Produkt</th><th>Kategorie</th><th>Varianten</th><th>Preis</th><th></th></tr></thead><tbody>${data.products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.description||'')}</div></td><td>${esc(p.category||'–')}</td><td>${esc((p.variants||[]).join(', ')||'–')}</td><td class="money">${money(p.price)}</td><td><div class="actions"><button class="btn small" data-edit-product="${p.id}">Bearbeiten</button><button class="btn small danger" data-del-product="${p.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Produkte angelegt</b></div>`;
  addMobileLabels($('productsTable')); document.querySelectorAll('[data-edit-product]').forEach(b=>b.onclick=()=>editProduct(b.dataset.editProduct));
  document.querySelectorAll('[data-del-product]').forEach(b=>b.onclick=()=>{if(confirm('Produkt löschen? Bereits gespeicherte Bestellungen bleiben unverändert.')){data.products=data.products.filter(p=>p.id!==b.dataset.delProduct);save()}});
 }
 function renderExpenses(){
- $('expensesTable').innerHTML=data.expenses.length?`<div class="table-wrap"><table><thead><tr><th>Ausgabe</th><th>Kategorie</th><th>Datum</th><th>Zuordnung</th><th>Betrag</th><th></th></tr></thead><tbody>${[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><b>${esc(e.name)}</b><div class="muted">${esc(e.note||'')}</div></td><td>${esc(e.category)}</td><td>${esc(e.date)}</td><td>${esc(data.orders.find(o=>o.id===e.orderId)?.customer||'Allgemein')}</td><td class="money">${money(e.amount)}</td><td><button class="btn small danger" data-del-expense="${e.id}">Löschen</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Ausgaben erfasst</b>Erfasse Material-, Verpackungs- oder Versandkosten.</div>`;
+ $('expensesTable').innerHTML=data.expenses.length?`<div class="table-wrap"><table><thead><tr><th>Ausgabe</th><th>Kategorie</th><th>Datum</th><th>Zuordnung</th><th>Betrag</th><th></th></tr></thead><tbody>${[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<tr><td><b>${esc(e.name)}</b><div class="muted">${esc(e.note||'')}</div></td><td>${esc(e.category)}</td><td>${esc(e.date)}</td><td>${esc(data.orders.find(o=>o.id===e.orderId)?.customer||'Allgemein')}</td><td class="money negative">−${money(e.amount)}</td><td><button class="btn small danger" data-del-expense="${e.id}">Löschen</button></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Ausgaben erfasst</b></div>`;
  addMobileLabels($('expensesTable')); document.querySelectorAll('[data-del-expense]').forEach(b=>b.onclick=()=>{if(confirm('Ausgabe löschen?')){data.expenses=data.expenses.filter(e=>e.id!==b.dataset.delExpense);save()}});
 }
 function addOrderItem(item={}){
