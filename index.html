@@ -113,6 +113,36 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 
 .date-wheel-modal{z-index:30}.date-wheel-dialog{width:min(390px,100%);padding:18px 16px 14px;overflow:hidden}.date-wheel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.date-wheel-head b{font-size:15px}.wheel-action{border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;padding:7px 2px}.date-wheel-columns{height:190px;display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:4px;position:relative;overflow:hidden}.wheel-column{height:190px;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;position:relative;z-index:1}.wheel-column::-webkit-scrollbar{display:none}.wheel-option{height:38px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:18px;color:#a0a5af;user-select:none}.wheel-option.selected{color:var(--ink);font-weight:650}.wheel-column:before,.wheel-column:after{content:"";display:block;height:76px;pointer-events:none}.wheel-selection{position:absolute;left:0;right:0;top:76px;height:38px;border-top:1px solid #dfe3eb;border-bottom:1px solid #dfe3eb;pointer-events:none;z-index:2}.wheel-today{display:block;margin:12px auto 0;border:0;background:transparent;color:var(--accent);font:inherit;font-size:14px;padding:6px 12px}
 
+
+.stats-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stats-counts .card{padding:10px 13px}
+.stats-counts .stat-value{margin:3px 0 0;font-size:21px}
+.stats-money{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px}
+.status-pair{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.tip-field{margin:2px 0 9px!important}
+.tip-field input{padding:7px 10px!important;min-height:34px}
+.month-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.dashboard-sections{align-items:start}
+.dashboard-sections>.card{padding:12px}
+.recent-card th{padding:6px 7px}
+.recent-card td{padding:7px 7px;font-size:12px}
+.recent-card .section-title{margin-bottom:8px}
+@media(max-width:650px){
+ .stats-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .stats-counts .card{padding:9px 8px}
+ .stats-counts .stat-head{font-size:10px;align-items:center}
+ .stats-counts .stat-icon{width:26px;height:26px;flex:0 0 26px}
+ .stats-counts .stat-value{font-size:19px}
+ .stats-money{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .status-pair{gap:9px}
+ .status-pair .field{min-width:0}
+ .status-pair .field label{font-size:11px}
+ .status-pair select{padding:9px 7px!important;font-size:12px}
+ .recent-card tbody{gap:5px}
+ .recent-card tbody tr{padding:6px 8px}
+ .recent-card tbody td{padding:3px 0}
+}
+
 </style>
 </head>
 <body>
@@ -143,15 +173,18 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   </header>
 
   <section class="page active" id="page-dashboard">
-    <div class="grid stats">
-      <div class="card"><div class="stat-head">Bestellungen gesamt <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span></div><div class="stat-value" id="statOrders">0</div></div>
+    <div class="grid stats stats-counts">
+      <div class="card"><div class="stat-head">Bestellungen <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span></div><div class="stat-value" id="statOrders">0</div></div>
+      <div class="card"><div class="stat-head">Anzahl Armbänder <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16M7 4l5 16 5-16"/></svg></span></div><div class="stat-value" id="statBracelets">0</div></div>
       <div class="card"><div class="stat-head">Offen <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="stat-value" id="statOpen">0</div></div>
+    </div>
+    <div class="grid stats stats-money">
       <div class="card"><div class="stat-head">Umsatz <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span></div><div class="stat-value money" id="statRevenue">0,00 €</div></div>
       <div class="card"><div class="stat-head">Gewinn <span class="stat-icon euro-icon" aria-hidden="true">€</span></div><div class="stat-value money" id="statProfit">0,00 €</div></div>
     </div>
-    <div class="grid two">
-      <div class="card recent-card"><div class="section-title">Letzte Bestellungen</div><div id="recentOrders"></div></div>
+    <div class="grid two dashboard-sections">
       <div class="card"><div class="section-title">Monatsübersicht</div><div id="monthSummary"></div></div>
+      <div class="card recent-card"><div class="section-title">Letzte Bestellungen</div><div id="recentOrders"></div></div>
     </div>
     </section>
 
@@ -207,13 +240,15 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
       <div class="field"><label>Kundenname</label><input id="customer" required></div>
       <div class="field"><label>Bestelldatum</label><input id="orderDate" type="text" readonly autocomplete="off" placeholder="TT.MM.JJJJ" required onclick="openDateWheel('orderDate')"></div>
       <div class="field full"><label>Lieferadresse</label><input id="address"></div>
+      <div class="status-pair">
       <div class="field"><label>Bearbeitungsstatus</label><select id="orderStatus"><option>Eingegangen</option><option>In Bearbeitung</option><option>Versandbereit</option><option>Versendet</option><option>Abgeschlossen</option></select></div>
       <div class="field"><label>Zahlungsstatus</label><select id="paymentStatus"><option>Nicht bezahlt</option><option>Bezahlt</option></select></div>
+      </div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px"><b style="font-size:13px">Bestellte Produkte</b><button type="button" class="btn soft small" id="addItem">＋ Produkt hinzufügen</button></div>
     <div id="orderItems"></div>
+    <div class="field full tip-field"><label for="orderTip">Trinkgeld (€)</label><input id="orderTip" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
     <div class="field full"><label>Notizen</label><textarea id="orderNotes"></textarea></div>
-    <div class="field" style="margin-top:10px;max-width:170px"><label for="orderTip">Trinkgeld (€)</label><input id="orderTip" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;background:#f5f6fb;padding:13px;border-radius:10px;margin-bottom:16px"><b>Gesamtpreis</b><b class="money" id="orderTotal">0,00 €</b></div>
     <button class="btn primary" style="width:100%" type="submit">Bestellung speichern</button>
   </form>
@@ -289,7 +324,8 @@ $('dateWheelToday').onclick=()=>{const [y,m,d]=today().split('-').map(Number);wh
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function total(o){return (o.items||[]).reduce((s,i)=>s+(Number(i.price)||0)*(Number(i.qty)||0),0)+(Number(o.tip)||0)}
 function costs(){return data.expenses.reduce((s,e)=>s+Number(e.amount||0),0)}
-function revenue(){return data.orders.reduce((s,o)=>s+total(o),0)}
+function orderCountsAsRevenue(o){return o.status==='Abgeschlossen'&&o.payment==='Bezahlt'}
+function revenue(){return data.orders.reduce((s,o)=>s+(orderCountsAsRevenue(o)?total(o):0),0)}
 function statusClass(s){return s==='Abgeschlossen'||s==='Bezahlt'?'green':s==='Versendet'||s==='Versandbereit'?'blue':s==='In Bearbeitung'?'amber':'pill'}
 function pill(s){return `<span class="pill ${statusClass(s)}">${esc(s)}</span>`}
 function nav(page){document.body.classList.toggle('page-dashboard-active',page==='dashboard');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('pageTitle').textContent=({dashboard:'Dashboard',orders:'Bestellungen',products:'Produkte',finance:'Finanzen',backup:'Backup & Daten',year:'Jahresübersicht'})[page];$('sidebar').classList.remove('open');render()}
@@ -303,11 +339,11 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id)}));
 function render(){
  const rev=revenue(),cost=costs(),profit=rev-cost,open=data.orders.filter(o=>o.status!=='Abgeschlossen').length;
- $('statOrders').textContent=data.orders.length;$('statOpen').textContent=open;$('statRevenue').textContent=signedMoney(rev);$('statProfit').textContent=signedMoney(profit);$('statRevenue').className='stat-value money positive';$('statProfit').className='stat-value money '+(profit>=0?'positive':'negative');
+ $('statOrders').textContent=data.orders.length;$('statBracelets').textContent=data.orders.reduce((sum,o)=>sum+(o.items||[]).reduce((n,i)=>n+(Number(i.qty)||0),0),0);$('statOpen').textContent=open;$('statRevenue').textContent=signedMoney(rev);$('statProfit').textContent=signedMoney(profit);$('statRevenue').className='stat-value money positive';$('statProfit').className='stat-value money '+(profit>=0?'positive':'negative');
  $('finRevenue').textContent=signedMoney(rev);$('finCosts').textContent='−'+money(cost);$('finProfit').textContent=signedMoney(profit);$('finUnpaid').textContent=money(data.orders.filter(o=>o.payment!=='Bezahlt').reduce((s,o)=>s+total(o),0));$('finRevenue').className='stat-value money positive';$('finCosts').className='stat-value money negative';$('finProfit').className='stat-value money '+(profit>=0?'positive':'negative');
  const recent=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
  $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money positive">${signedMoney(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b></div>`;
- const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+total(o),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
+ const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+(orderCountsAsRevenue(o)?total(o):0),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
  $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b class="positive">${signedMoney(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b class="negative">−${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b class="${monthRev-monthCost>=0?'positive':'negative'}">${signedMoney(monthRev-monthCost)}</b></div><div class="bar"><span style="width:${monthRev?Math.max(3,Math.min(100,monthCost/monthRev*100)):0}%"></span></div>`;
  renderOrders();renderProducts();renderExpenses();renderYear();
 }
@@ -327,9 +363,10 @@ function renderYear(){
     const key=`${year}-${String(index+1).padStart(2,'0')}`;
     const orders=data.orders.filter(o=>(o.date||'').startsWith(key));
     const expenses=data.expenses.filter(e=>(e.date||'').startsWith(key));
-    const rev=orders.reduce((sum,o)=>sum+total(o),0);
+    const rev=orders.reduce((sum,o)=>sum+(orderCountsAsRevenue(o)?total(o):0),0);
+    const items=orders.reduce((sum,o)=>sum+(o.items||[]).reduce((n,item)=>n+(Number(item.qty)||0),0),0);
     const cost=expenses.reduce((sum,e)=>sum+Number(e.amount||0),0);
-    return {name,key,orders:orders.length,rev,cost,profit:rev-cost};
+    return {name,key,orders:orders.length,items,rev,cost,profit:rev-cost};
   });
   const rev=months.reduce((s,m)=>s+m.rev,0),cost=months.reduce((s,m)=>s+m.cost,0);
   $('yearRevenue').textContent=signedMoney(rev);$('yearCosts').textContent='−'+money(cost);$('yearProfit').textContent=signedMoney(rev-cost);$('yearRevenue').className='stat-value money positive';$('yearCosts').className='stat-value money negative';$('yearProfit').className='stat-value money '+(rev-cost>=0?'positive':'negative');
@@ -342,7 +379,7 @@ function renderYear(){
 
   const currentKey=today().slice(0,7);
   $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}">
-    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-count">${m.orders} Orders</span></div>
+    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-meta"><span class="month-count">${m.orders} Orders</span><span class="month-count">${m.items}</span></span></div>
     <div class="month-revenue money positive">${signedMoney(m.rev)}</div>
     <div class="bar"><span style="width:${m.rev?Math.max(2,m.rev/Math.max(1,...months.map(x=>x.rev))*100):0}%"></span></div>
     <div class="month-lines" style="margin-top:11px">
