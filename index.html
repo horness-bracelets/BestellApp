@@ -156,6 +156,38 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 .orders-toolbar .search{max-width:330px}
 @media(max-width:650px){.orders-toolbar{align-items:stretch}.orders-toolbar .search{max-width:none}.orders-toolbar>.btn{width:auto;flex:0 0 auto}}
 
+
+/* Interaktive Dashboard- und Monatsdetails */
+.recent-order-list{display:grid;gap:0}
+.recent-order{width:100%;border:0;border-bottom:1px solid #edf0f3;background:transparent;text-align:left;padding:9px 3px;color:var(--ink);display:block;border-radius:7px}
+.recent-order:last-child{border-bottom:0}
+.recent-order:active{background:#f7f8fb}
+.recent-order-top,.recent-order-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.recent-order-top{font-size:13px;font-weight:700}
+.recent-order-no{font-size:10px;color:var(--muted);font-weight:600;white-space:nowrap}
+.recent-order-bottom{margin-top:5px;font-size:11px}
+.recent-order-items{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.recent-order-state{display:flex;align-items:center;gap:8px;white-space:nowrap;flex-shrink:0}
+.recent-order-state .pill{font-size:10px;padding:3px 7px}
+.month-card{cursor:pointer;transition:border-color .15s,background .15s}
+.month-card:hover{border-color:#aab6c5;background:#fbfcfd}
+.month-card:focus-visible,.recent-order:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.month-detail-dialog{width:min(720px,100%)}
+.month-detail-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.month-detail-stat{background:#f7f8fa;border-radius:10px;padding:10px;min-width:0}
+.month-detail-stat span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.month-detail-stat b{display:block;font-size:15px;overflow-wrap:anywhere}
+.month-order-list{display:grid;gap:6px}
+.month-order{width:100%;border:1px solid #edf0f3;background:white;border-radius:9px;padding:9px 11px;text-align:left;color:var(--ink)}
+.month-order:active{background:#f7f8fb}
+.month-order-main,.month-order-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.month-order-main{font-size:12px;font-weight:700}
+.month-order-foot{margin-top:5px;font-size:11px;color:var(--muted)}
+.month-order-products{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.month-order-status{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.month-order-status .pill{font-size:10px;padding:3px 7px}
+@media(max-width:650px){.month-detail-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.month-detail-stat:last-child{grid-column:1/-1}.month-detail-stat b{font-size:14px}}
+
 </style>
 </head>
 <body>
@@ -244,6 +276,14 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   </section>
 </main>
 </div>
+
+
+<div class="modal" id="monthDetailModal"><div class="dialog month-detail-dialog">
+  <div class="dialog-head"><h2 id="monthDetailTitle">Monatsübersicht</h2><button class="x" data-close="monthDetailModal">×</button></div>
+  <div class="month-detail-stats" id="monthDetailStats"></div>
+  <div class="section-title" style="margin-bottom:9px">Bestellungen des Monats</div>
+  <div class="month-order-list" id="monthDetailOrders"></div>
+</div></div>
 
 <div class="modal" id="orderModal"><div class="dialog">
   <div class="dialog-head"><h2 id="orderModalTitle">Neue Bestellung</h2><button class="x" data-close="orderModal">×</button></div>
@@ -368,8 +408,9 @@ function render(){
  const rev=revenue(),cost=costs(),profit=rev-cost,open=data.orders.filter(o=>o.status!=='Abgeschlossen').length;
  $('statOrders').textContent=data.orders.length;$('statBracelets').textContent=data.orders.reduce((sum,o)=>sum+(o.items||[]).reduce((n,i)=>n+(Number(i.qty)||0),0),0);$('statOpen').textContent=open;$('statRevenue').textContent=signedMoney(rev);$('statProfit').textContent=signedMoney(profit);$('statRevenue').className='stat-value money positive';$('statProfit').className='stat-value money '+(profit>=0?'positive':'negative');
  $('finRevenue').textContent=signedMoney(rev);$('finCosts').textContent='−'+money(cost);$('finProfit').textContent=signedMoney(profit);$('finUnpaid').textContent=money(data.orders.filter(o=>o.payment!=='Bezahlt').reduce((s,o)=>s+total(o),0));$('finRevenue').className='stat-value money positive';$('finCosts').className='stat-value money negative';$('finProfit').className='stat-value money '+(profit>=0?'positive':'negative');
- const recent=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
- $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money positive">${signedMoney(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b></div>`;
+ const recent=[...data.orders].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+ $('recentOrders').innerHTML=recent.length?`<div class="recent-order-list">${recent.map(o=>`<button type="button" class="recent-order" data-recent-order="${esc(o.id)}"><div class="recent-order-top"><span>${esc(o.customer)}</span><span class="recent-order-no">${esc(o.orderNo||'')}</span></div><div class="recent-order-bottom"><span class="recent-order-items">${(o.items||[]).map(i=>`${esc(i.name)}${i.variant?' · '+esc(i.variant):''} × ${Number(i.qty)||0}`).join(', ')}</span><span class="recent-order-state">${pill(o.status)}<b class="money">${money(total(o))}</b></span></div></button>`).join('')}</div>`:`<div class="empty"><b>Noch keine Bestellungen</b></div>`;
+ document.querySelectorAll('[data-recent-order]').forEach(b=>b.onclick=()=>editOrder(b.dataset.recentOrder));
  const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+(orderCountsAsRevenue(o)?total(o):0),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
  $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b class="positive">${signedMoney(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b class="negative">−${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b class="${monthRev-monthCost>=0?'positive':'negative'}">${signedMoney(monthRev-monthCost)}</b></div>`;
  renderOrders();renderProducts();renderExpenses();renderYear();
@@ -405,15 +446,33 @@ function renderYear(){
   $('yearChart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monatliches Ergebnis aus Einnahmen abzüglich Ausgaben">${grid}${bars}</svg>`;
 
   const currentKey=today().slice(0,7);
-  $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}">
+  $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}" role="button" tabindex="0" data-month-key="${m.key}" aria-label="${m.name} ${year} öffnen">
     <div class="month-head"><span class="month-name">${m.name}</span><span class="month-meta"><span class="month-count">${m.orders} Bestellungen</span><span class="month-count">${m.items} Verkäufe</span></span></div>
     <div class="month-revenue money positive">${signedMoney(m.rev)}</div>
-    
     <div class="month-lines" style="margin-top:11px">
       <span><span>Kosten</span><b class="money negative">−${money(m.cost)}</b></span>
       <span><span>Ergebnis</span><b class="money ${m.profit>=0?'positive':'negative'}">${signedMoney(m.profit)}</b></span>
     </div>
   </div>`).join('');
+  document.querySelectorAll('[data-month-key]').forEach(card=>{
+    card.onclick=()=>showMonthDetails(card.dataset.monthKey);
+    card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showMonthDetails(card.dataset.monthKey)}};
+  });
+}
+
+function showMonthDetails(key){
+ const [year,month]=key.split('-');
+ const monthOrders=data.orders.filter(o=>(o.date||'').startsWith(key)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ const monthExpenses=data.expenses.filter(e=>(e.date||'').startsWith(key));
+ const rev=monthOrders.reduce((sum,o)=>sum+(orderCountsAsRevenue(o)?total(o):0),0);
+ const cost=monthExpenses.reduce((sum,e)=>sum+(Number(e.amount)||0),0);
+ const profit=rev-cost;
+ const sales=monthOrders.reduce((sum,o)=>sum+(o.items||[]).reduce((n,i)=>n+(Number(i.qty)||0),0),0);
+ $('monthDetailTitle').textContent=`${monthNames[Number(month)-1]} ${year}`;
+ $('monthDetailStats').innerHTML=`<div class="month-detail-stat"><span>Umsatz</span><b class="money positive">${signedMoney(rev)}</b></div><div class="month-detail-stat"><span>Gewinn</span><b class="money ${profit>=0?'positive':'negative'}">${signedMoney(profit)}</b></div><div class="month-detail-stat"><span>Verkäufe</span><b>${sales}</b></div><div class="month-detail-stat"><span>Bestellungen</span><b>${monthOrders.length}</b></div><div class="month-detail-stat"><span>Kosten</span><b class="money negative">−${money(cost)}</b></div>`;
+ $('monthDetailOrders').innerHTML=monthOrders.length?monthOrders.map(o=>`<button type="button" class="month-order" data-month-order="${esc(o.id)}"><div class="month-order-main"><span>${esc(o.customer)}</span><span class="recent-order-no">${esc(o.orderNo||'')}</span></div><div class="month-order-foot"><span class="month-order-products">${(o.items||[]).map(i=>`${esc(i.name)}${i.variant?' · '+esc(i.variant):''} × ${Number(i.qty)||0}`).join(', ')}</span><span class="month-order-status">${pill(o.status)}<b class="money">${money(total(o))}</b></span></div></button>`).join(''):`<div class="empty"><b>Keine Bestellungen in diesem Monat</b></div>`;
+ document.querySelectorAll('[data-month-order]').forEach(b=>b.onclick=()=>{closeModal('monthDetailModal');editOrder(b.dataset.monthOrder)});
+ openModal('monthDetailModal');
 }
 
 function addMobileLabels(root){
