@@ -149,6 +149,13 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
  .recent-card tbody td{padding:3px 0}
 }
 
+
+.customer-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.order-number-preview{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.35px}
+.orders-toolbar{justify-content:space-between}
+.orders-toolbar .search{max-width:330px}
+@media(max-width:650px){.orders-toolbar{align-items:stretch}.orders-toolbar .search{max-width:none}.orders-toolbar>.btn{width:auto;flex:0 0 auto}}
+
 </style>
 </head>
 <body>
@@ -181,7 +188,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   <section class="page active" id="page-dashboard">
     <div class="grid stats stats-counts">
       <div class="card stat-clickable" id="ordersStatCard" role="button" tabindex="0" aria-label="Bestellungen anzeigen"><div class="stat-head">Bestellungen <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span></div><div class="stat-value" id="statOrders">0</div></div>
-      <div class="card"><div class="stat-head">Anzahl Armbänder <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16M7 4l5 16 5-16"/></svg></span></div><div class="stat-value" id="statBracelets">0</div></div>
+      <div class="card"><div class="stat-head">Verkäufe <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9l3-5Z"/><path d="M4 9h16M7 4l5 16 5-16"/></svg></span></div><div class="stat-value" id="statBracelets">0</div></div>
       <div class="card stat-clickable" id="openStatCard" role="button" tabindex="0" aria-label="Offene Bestellungen anzeigen"><div class="stat-head">Offen <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div class="stat-value" id="statOpen">0</div></div>
     </div>
     <div class="grid stats stats-money">
@@ -195,7 +202,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
     </section>
 
   <section class="page" id="page-orders">
-    <div class="toolbar orders-toolbar"><button class="btn primary" id="newOrder">＋ Neue Bestellung</button></div><div class="orders-filter" id="ordersFilter"><span>Offene Bestellungen</span><button class="btn small" id="showAllOrders">Alle Bestellungen anzeigen</button></div>
+    <div class="toolbar orders-toolbar"><button class="btn primary" id="newOrder">＋ Neue Bestellung</button><div class="search"><input id="ordersSearch" type="search" placeholder="Name oder Bestellnummer suchen" autocomplete="off"></div></div><div class="orders-filter" id="ordersFilter"><span>Offene Bestellungen</span><button class="btn small" id="showAllOrders">Alle Bestellungen anzeigen</button></div>
     <div class="card"><div id="ordersTable"></div></div>
   </section>
 
@@ -243,7 +250,7 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
   <form id="orderForm">
     <input type="hidden" id="orderId">
     <div class="form-grid">
-      <div class="field"><label>Kundenname</label><input id="customer" required></div>
+      <div class="field"><label class="customer-label">Kundenname <span id="orderNumberPreview" class="order-number-preview"></span></label><input id="customer" required></div>
       <div class="field"><label>Bestelldatum</label><input id="orderDate" type="text" readonly autocomplete="off" placeholder="TT.MM.JJJJ" required onclick="openDateWheel('orderDate')"></div>
       <div class="field full"><label>Lieferadresse</label><input id="address"></div>
       <div class="status-pair">
@@ -304,6 +311,19 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}.app{min-height:
 const KEY='horness_manager_v1';
 let data=loadData();
 const $=id=>document.getElementById(id);
+function initializeOrderNumbers(){
+  data.orders=data.orders||[];
+  let highest=0;
+  data.orders.forEach((o,index)=>{
+    const match=String(o.orderNo||'').match(/^HN(\d+)$/i);
+    if(match) highest=Math.max(highest,Number(match[1])||0);
+    else if(!o.orderNo){o.orderNo=`HN${String(index+1).padStart(2,'0')}`;highest=Math.max(highest,index+1);}
+  });
+  data.orderSequence=Math.max(Number(data.orderSequence)||1,highest+1,data.orders.length+1);
+  localStorage.setItem(KEY,JSON.stringify(data));
+}
+initializeOrderNumbers();
+function nextOrderNo(){return `HN${String(data.orderSequence||1).padStart(2,'0')}`;}
 function loadData(){try{return JSON.parse(localStorage.getItem(KEY))||{orders:[],products:[],expenses:[]}}catch(e){return{orders:[],products:[],expenses:[]}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -351,7 +371,7 @@ function render(){
  const recent=[...data.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
  $('recentOrders').innerHTML=recent.length?`<div class="table-wrap"><table><thead><tr><th>Kunde</th><th>Status</th><th>Betrag</th></tr></thead><tbody>${recent.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.date)}</div></td><td>${pill(o.status)}</td><td class="money positive">${signedMoney(total(o))}</td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Noch keine Bestellungen</b></div>`;
  const now=new Date(),month=now.toISOString().slice(0,7),monthOrders=data.orders.filter(o=>(o.date||'').startsWith(month)),monthRev=monthOrders.reduce((s,o)=>s+(orderCountsAsRevenue(o)?total(o):0),0),monthCost=data.expenses.filter(e=>(e.date||'').startsWith(month)).reduce((s,e)=>s+Number(e.amount),0);
- $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b class="positive">${signedMoney(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b class="negative">−${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b class="${monthRev-monthCost>=0?'positive':'negative'}">${signedMoney(monthRev-monthCost)}</b></div><div class="bar"><span style="width:${monthRev?Math.max(3,Math.min(100,monthCost/monthRev*100)):0}%"></span></div>`;
+ $('monthSummary').innerHTML=`<div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Bestellungen diesen Monat</span><b>${monthOrders.length}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Umsatz diesen Monat</span><b class="positive">${signedMoney(monthRev)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Kosten diesen Monat</span><b class="negative">−${money(monthCost)}</b></div><div style="display:flex;justify-content:space-between;margin:5px 0 15px"><span class="muted">Ergebnis diesen Monat</span><b class="${monthRev-monthCost>=0?'positive':'negative'}">${signedMoney(monthRev-monthCost)}</b></div>`;
  renderOrders();renderProducts();renderExpenses();renderYear();
 }
 
@@ -386,9 +406,9 @@ function renderYear(){
 
   const currentKey=today().slice(0,7);
   $('yearMonths').innerHTML=months.map(m=>`<div class="month-card ${m.key===currentKey?'current':''}">
-    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-meta"><span class="month-count">${m.orders} Orders</span><span class="month-count">${m.items}</span></span></div>
+    <div class="month-head"><span class="month-name">${m.name}</span><span class="month-meta"><span class="month-count">${m.orders} Bestellungen</span><span class="month-count">${m.items} Verkäufe</span></span></div>
     <div class="month-revenue money positive">${signedMoney(m.rev)}</div>
-    <div class="bar"><span style="width:${m.rev?Math.max(2,m.rev/Math.max(1,...months.map(x=>x.rev))*100):0}%"></span></div>
+    
     <div class="month-lines" style="margin-top:11px">
       <span><span>Kosten</span><b class="money negative">−${money(m.cost)}</b></span>
       <span><span>Ergebnis</span><b class="money ${m.profit>=0?'positive':'negative'}">${signedMoney(m.profit)}</b></span>
@@ -405,16 +425,17 @@ function addMobileLabels(root){
  });
 }
 function renderOrders(){
- const filtered=ordersView==='open'?data.orders.filter(o=>o.status!=='Abgeschlossen'):data.orders;
+ const search=(($('ordersSearch')?.value)||'').trim().toLocaleLowerCase('de-DE');
+ let filtered=ordersView==='open'?data.orders.filter(o=>o.status!=='Abgeschlossen'):data.orders;
+ if(search) filtered=filtered.filter(o=>(o.customer||'').toLocaleLowerCase('de-DE').includes(search)||(o.orderNo||'').toLocaleLowerCase('de-DE').includes(search));
  $('ordersFilter').classList.toggle('active',ordersView==='open');
- const list=[...filtered].sort((a,b)=>b.date.localeCompare(a.date));
- $('ordersTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Bestellung</th><th>Datum</th><th>Status</th><th>Zahlung</th><th>Betrag</th><th></th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${(o.items||[]).map(i=>esc(i.name)+(i.variant?' · '+esc(i.variant):'')+' × '+i.qty).join(', ')}</div></td><td>${esc(o.date)}</td><td><select class="inline-status" data-id="${o.id}" style="border:1px solid #e4e7ed;border-radius:7px;padding:6px;font-size:11px">${['Eingegangen','In Bearbeitung','Versandbereit','Versendet','Abgeschlossen'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small ${o.payment==='Bezahlt'?'soft':''}" data-pay="${o.id}">${esc(o.payment)}</button></td><td class="money positive">${signedMoney(total(o))}</td><td><div class="actions"><button class="btn small" data-edit-order="${o.id}">Bearbeiten</button><button class="btn small danger" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>Keine Bestellungen gefunden</b></div>`;
+ const list=[...filtered].sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('ordersTable').innerHTML=list.length?`<div class="table-wrap"><table><thead><tr><th>Bestellung</th><th>Datum</th><th>Status</th><th>Zahlung</th><th>Betrag</th><th></th></tr></thead><tbody>${list.map(o=>`<tr><td><b>${esc(o.customer)}</b><div class="muted">${esc(o.orderNo||'')}</div><div class="muted">${(o.items||[]).map(i=>esc(i.name)+(i.variant?' · '+esc(i.variant):'')+' × '+i.qty).join(', ')}</div></td><td>${esc(o.date)}</td><td><select class="inline-status" data-id="${o.id}" style="border:1px solid #e4e7ed;border-radius:7px;padding:6px;font-size:11px">${['Eingegangen','In Bearbeitung','Versandbereit','Versendet','Abgeschlossen'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn small ${o.payment==='Bezahlt'?'soft':''}" data-pay="${o.id}">${esc(o.payment)}</button></td><td class="money positive">${signedMoney(total(o))}</td><td><div class="actions"><button class="btn small" data-edit-order="${o.id}">Bearbeiten</button><button class="btn small danger" data-del-order="${o.id}">×</button></div></td></tr>`).join('')}</tbody></table></div>`:`<div class="empty"><b>${search?'Keine passenden Bestellungen gefunden':'Keine Bestellungen gefunden'}</b></div>`;
  addMobileLabels($('ordersTable')); document.querySelectorAll('.inline-status').forEach(s=>s.onchange=()=>{let o=data.orders.find(x=>x.id===s.dataset.id);o.status=s.value;save()});
  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{let o=data.orders.find(x=>x.id===b.dataset.pay);o.payment=o.payment==='Bezahlt'?'Nicht bezahlt':'Bezahlt';save()});
  document.querySelectorAll('[data-edit-order]').forEach(b=>b.onclick=()=>editOrder(b.dataset.editOrder));
- document.querySelectorAll('[data-del-order]').forEach(b=>b.onclick=()=>{if(confirm('Diese Bestellung wirklich löschen?')){data.orders=data.orders.filter(o=>o.id!==b.dataset.delOrder);save()}});
+ document.querySelectorAll('[data-del-order]').forEach(b=>b.onclick=()=>deleteOrder(b.dataset.delOrder));
 }
-$('yearSelect').addEventListener('change',renderYear);
 function showOrders(view){ordersView=view;nav('orders');}
 $('ordersStatCard').addEventListener('click',()=>showOrders('all'));
 $('ordersStatCard').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showOrders('all')}});
@@ -443,11 +464,11 @@ function addOrderItem(item={}){
 }
 function updateTotal(){let sum=[...$('orderItems').querySelectorAll('.item-row')].reduce((s,r)=>s+(Number(r.querySelector('.item-price').value)||0)*(Number(r.querySelector('.item-qty').value)||0),0)+(Number($('orderTip').value)||0);$('orderTotal').textContent=money(sum)}
 $('addItem').onclick=()=>{if(!data.products.length){alert('Lege zuerst mindestens ein Produkt an.');return}addOrderItem();updateTotal()};
-function resetOrder(){ $('orderForm').reset();$('orderId').value='';$('orderDate').value=dateToDE(today());$('orderTip').value='';$('orderItems').innerHTML='';$('orderModalTitle').textContent='Neue Bestellung';addOrderItem();updateTotal()}
-function editOrder(id){let o=data.orders.find(x=>x.id===id);if(!o)return;resetOrder();$('orderModalTitle').textContent='Bestellung bearbeiten';$('orderId').value=o.id;$('customer').value=o.customer;$('orderDate').value=dateToDE(o.date);$('address').value=o.address||'';$('orderStatus').value=o.status;$('paymentStatus').value=o.payment;$('orderTip').value=Number(o.tip)||'';$('orderNotes').value=o.notes||'';$('orderItems').innerHTML='';(o.items||[]).forEach(i=>addOrderItem(i));updateTotal();openModal('orderModal')}
+function resetOrder(){ $('orderForm').reset();$('orderId').value='';$('orderNumberPreview').textContent=nextOrderNo();$('orderDate').value=dateToDE(today());$('orderTip').value='';$('orderItems').innerHTML='';$('orderModalTitle').textContent='Neue Bestellung';addOrderItem();updateTotal()}
+function editOrder(id){let o=data.orders.find(x=>x.id===id);if(!o)return;resetOrder();$('orderModalTitle').textContent='Bestellung bearbeiten';$('orderNumberPreview').textContent=o.orderNo||'';$('orderId').value=o.id;$('customer').value=o.customer;$('orderDate').value=dateToDE(o.date);$('address').value=o.address||'';$('orderStatus').value=o.status;$('paymentStatus').value=o.payment;$('orderTip').value=Number(o.tip)||'';$('orderNotes').value=o.notes||'';$('orderItems').innerHTML='';(o.items||[]).forEach(i=>addOrderItem(i));updateTotal();openModal('orderModal')}
 function newOrder(){resetOrder();openModal('orderModal')}
-$('newOrder').onclick=newOrder;$('newOrderTop').onclick=newOrder;$('orderTip').addEventListener('input',updateTotal);
-$('orderForm').onsubmit=e=>{e.preventDefault();let items=[...$('orderItems').querySelectorAll('.item-row')].map(r=>{let id=r.querySelector('.item-product').value,p=data.products.find(x=>x.id===id);return{productId:id,name:p?.name||'Freies Produkt',variant:r.querySelector('.item-variant')?.value||'',qty:Number(r.querySelector('.item-qty').value)||1,price:Number(r.querySelector('.item-price').value)||0}}).filter(i=>i.name&&i.qty>0);if(!items.length){alert('Bitte mindestens ein Produkt hinzufügen.');return}let orderISO=validManualDate('orderDate');if(!orderISO)return;let id=$('orderId').value,old=data.orders.find(o=>o.id===id);let obj={id:id||uid(),customer:$('customer').value.trim(),date:orderISO,address:$('address').value.trim(),status:$('orderStatus').value,payment:$('paymentStatus').value,notes:$('orderNotes').value,tip:Number($('orderTip').value)||0,items};if(old)Object.assign(old,obj);else data.orders.push(obj);save();closeModal('orderModal');window.scrollTo({top:0,behavior:'smooth'})};
+$('newOrder').onclick=newOrder;$('newOrderTop').onclick=newOrder;$('ordersSearch').addEventListener('input',renderOrders);$('orderTip').addEventListener('input',updateTotal);
+$('orderForm').onsubmit=e=>{e.preventDefault();let items=[...$('orderItems').querySelectorAll('.item-row')].map(r=>{let id=r.querySelector('.item-product').value,p=data.products.find(x=>x.id===id);return{productId:id,name:p?.name||'Freies Produkt',variant:r.querySelector('.item-variant')?.value||'',qty:Number(r.querySelector('.item-qty').value)||1,price:Number(r.querySelector('.item-price').value)||0}}).filter(i=>i.name&&i.qty>0);if(!items.length){alert('Bitte mindestens ein Produkt hinzufügen.');return}let orderISO=validManualDate('orderDate');if(!orderISO)return;let id=$('orderId').value,old=data.orders.find(o=>o.id===id);let obj={id:id||uid(),orderNo:old?.orderNo||nextOrderNo(),customer:$('customer').value.trim(),date:orderISO,address:$('address').value.trim(),status:$('orderStatus').value,payment:$('paymentStatus').value,notes:$('orderNotes').value,tip:Number($('orderTip').value)||0,items};if(old)Object.assign(old,obj);else{data.orders.push(obj);data.orderSequence=(Number(data.orderSequence)||1)+1;}save();closeModal('orderModal');window.scrollTo({top:0,behavior:'smooth'})};
 $('newProduct').onclick=()=>{ $('productForm').reset();$('productId').value='';$('productModalTitle').textContent='Produkt hinzufügen';openModal('productModal')};
 function editProduct(id){let p=data.products.find(x=>x.id===id);if(!p)return;$('productId').value=id;$('productName').value=p.name;$('productPrice').value=p.price;$('productCategory').value=p.category||'';$('productVariants').value=(p.variants||[]).join(', ');$('productDescription').value=p.description||'';$('productModalTitle').textContent='Produkt bearbeiten';openModal('productModal')}
 $('productForm').onsubmit=e=>{e.preventDefault();let id=$('productId').value,obj={id:id||uid(),name:$('productName').value.trim(),price:Number($('productPrice').value),category:$('productCategory').value.trim(),variants:$('productVariants').value.split(',').map(x=>x.trim()).filter(Boolean),description:$('productDescription').value.trim()};let old=data.products.find(p=>p.id===id);if(old)Object.assign(old,obj);else data.products.push(obj);save();closeModal('productModal');window.scrollTo({top:0,behavior:'smooth'})};
@@ -456,7 +477,7 @@ $('expenseForm').onsubmit=e=>{e.preventDefault();let expenseISO=validManualDate(
 function exportData(){let blob=new Blob([JSON.stringify({app:'Hōrness',version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='horness-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
 $('exportBtn').onclick=exportData;$('backupTop').onclick=()=>{nav('backup')};
 $('importBtn').onclick=()=>{$('importFile').click()};
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let parsed=JSON.parse(await f.text()),d=parsed.data||parsed;if(!Array.isArray(d.orders)||!Array.isArray(d.products)||!Array.isArray(d.expenses))throw Error();if(!confirm('Aktuelle Daten durch dieses Backup ersetzen?'))return;data=d;save();alert('Backup erfolgreich importiert.')}catch(err){alert('Die Datei ist kein gültiges Hōrness-Backup.')}e.target.value=''};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let parsed=JSON.parse(await f.text()),d=parsed.data||parsed;if(!Array.isArray(d.orders)||!Array.isArray(d.products)||!Array.isArray(d.expenses))throw Error();if(!confirm('Aktuelle Daten durch dieses Backup ersetzen?'))return;data=d;initializeOrderNumbers();save();alert('Backup erfolgreich importiert.')}catch(err){alert('Die Datei ist kein gültiges Hōrness-Backup.')}e.target.value=''};
 $('clearBtn').onclick=()=>{if(confirm('Wirklich alle Bestellungen, Produkte und Ausgaben dauerhaft aus diesem Browser löschen?')){data={orders:[],products:[],expenses:[]};save()}};
 document.body.classList.add('page-dashboard-active');
 render();
